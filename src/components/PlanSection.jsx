@@ -1,0 +1,366 @@
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, Check, Mail, MessageCircle, Phone } from 'lucide-react';
+import { CONTACT } from '../data/siteData';
+import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark } from './MithilaArt';
+
+const ROUTE_OPTIONS = [
+  'Custom Route — Built via Configurator',
+  'Buddhist & Jain Circuit (4 Days)',
+  'Ramayana, Sikh & Sufi Trail (4 Days)',
+  'Eco & Wildlife Circuit (5 Days)',
+  'Craft, Handloom & Village Circuit (4 Days)',
+  'Darjeeling & Sikkim Mist Escape (6 Days)',
+  'Nepal & Bhutan Cultural Overland (7 Days)',
+  'Varanasi & Kolkata Heritage Trail (4 Days)',
+  'Kerala, Himachal, Dubai or Thailand (7 Days)',
+];
+
+const WINDOWS = ['Jan – Mar 2027', 'Apr – Jun 2027', 'Jul – Sep 2027', 'Oct – Dec 2027', 'Flexible'];
+
+const SEGMENTS_OPTS = [
+  'Spiritual & Cultural',
+  'Bihar Diaspora / NRI',
+  'Outbound Family / Couple',
+  'School / University / Corporate',
+];
+
+export default function PlanSection({ prefillData, onToast }) {
+  const [fullName, setFullName] = useState('');
+  const [contactVal, setContactVal] = useState('');
+  const [routeSelect, setRouteSelect] = useState(ROUTE_OPTIONS[0]);
+  const [travelMonth, setTravelMonth] = useState(WINDOWS[0]);
+  const [groupSize, setGroupSize] = useState(2);
+  const [travelStyle, setTravelStyle] = useState(SEGMENTS_OPTS[0]);
+  const [tripNotes, setTripNotes] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(null);
+
+  useEffect(() => {
+    if (!prefillData) return;
+    if (prefillData.route) {
+      const match = ROUTE_OPTIONS.find((opt) =>
+        opt.toLowerCase().includes(prefillData.route.toLowerCase())
+      );
+      setRouteSelect(match || ROUTE_OPTIONS[0]);
+    }
+    if (prefillData.groupSize) setGroupSize(prefillData.groupSize);
+    if (prefillData.notes) setTripNotes(prefillData.notes);
+    setSubmitted(null);
+  }, [prefillData]);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!fullName.trim() || !contactVal.trim()) {
+      setError('Please enter your name and an email address or phone number.');
+      return;
+    }
+    setError('');
+    const waSummary = `Hi Undiscovered Roads! Name: ${fullName.trim()} | Contact: ${contactVal.trim()} | Route: ${routeSelect} | Window: ${travelMonth} | Travelers: ${groupSize} | Segment: ${travelStyle}${
+      tripNotes.trim() ? ' | Notes: ' + tripNotes.trim() : ''
+    }`;
+    setSubmitted({
+      name: fullName.trim(),
+      segment: travelStyle,
+      route: routeSelect,
+      size: groupSize,
+      month: travelMonth,
+      waHref: `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(waSummary)}`,
+    });
+    onToast('Itinerary request prepared');
+  };
+
+  const resetForm = () => {
+    setFullName('');
+    setContactVal('');
+    setRouteSelect(ROUTE_OPTIONS[0]);
+    setTravelMonth(WINDOWS[0]);
+    setGroupSize(2);
+    setTravelStyle(SEGMENTS_OPTS[0]);
+    setTripNotes('');
+    setError('');
+    setSubmitted(null);
+  };
+
+  return (
+    <section id="plan" className="relative bg-paper-100">
+      <MithilaBorder variant="light" compact />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Copy & Patna Route Desk Card */}
+          <div className="lg:col-span-5">
+            <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-charcoal-500">
+              <MithilaLotusMark variant="light" />
+              <span>Start Planning</span>
+            </div>
+            <h2 className="mt-2.5 font-serif text-4xl sm:text-5xl tracking-tight text-charcoal-950 leading-[1.03]">
+              Plan your Bihar circuit or <span className="italic">global</span> departure.
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-charcoal-600 font-light leading-relaxed">
+              Share your preferred circuit, outbound destination, or group dates. Our Patna route desk responds within 24 hours with a transparent, zero-hidden-fee itinerary.
+            </p>
+
+            {/* Archival Direct Route Desk Card */}
+            <div className="mt-8 relative p-6 sm:p-7 bg-charcoal-950 text-paper-100 mithila-frame-dark">
+              <MithilaCornerAccent position="tl" variant="dark" />
+              <MithilaCornerAccent position="tr" variant="dark" />
+              <MithilaCornerAccent position="bl" variant="dark" />
+              <MithilaCornerAccent position="br" variant="dark" />
+
+              <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-400">
+                Direct Route Desk · {CONTACT.city}
+              </p>
+              <p className="mt-1.5 font-serif text-2xl text-paper-50">{CONTACT.deskLead}</p>
+
+              <div className="mt-5 space-y-2.5 text-sm text-charcoal-200">
+                <div className="flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-charcoal-400 shrink-0" />
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs">
+                    <a href={CONTACT.phones[0].href} className="hover:text-paper-50 transition-colors">
+                      {CONTACT.phones[0].label}
+                    </a>
+                    <span className="text-charcoal-600">|</span>
+                    <a href={CONTACT.phones[1].href} className="hover:text-paper-50 transition-colors">
+                      {CONTACT.phones[1].label}
+                    </a>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Mail className="w-4 h-4 text-charcoal-400 shrink-0" />
+                  <a
+                    href={`mailto:${CONTACT.email}`}
+                    className="hover:text-paper-50 transition-colors break-all text-xs font-mono"
+                  >
+                    {CONTACT.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-paper-100/12">
+                <a
+                  href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
+                    "Hi Undiscovered Roads, I'd like to plan a journey."
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  Message on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Form Folio */}
+          <div className="lg:col-span-7">
+            <div className="relative bg-white p-6 sm:p-10 mithila-frame shadow-sm">
+              <MithilaCornerAccent position="tl" variant="light" />
+              <MithilaCornerAccent position="tr" variant="light" />
+
+              <AnimatePresence mode="wait">
+                {!submitted ? (
+                  <motion.form
+                    key="form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onSubmit={handleSubmit}
+                    className="space-y-5"
+                    noValidate
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="fullName"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Full Name *
+                        </label>
+                        <input
+                          id="fullName"
+                          type="text"
+                          required
+                          value={fullName}
+                          onChange={(e) => setFullName(e.target.value)}
+                          placeholder="Your full name"
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-950 transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="contactVal"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Email or Phone *
+                        </label>
+                        <input
+                          id="contactVal"
+                          type="text"
+                          required
+                          value={contactVal}
+                          onChange={(e) => setContactVal(e.target.value)}
+                          placeholder="you@example.com or +91..."
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-950 transition-colors"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="routeSelect"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Circuit or Package
+                        </label>
+                        <select
+                          id="routeSelect"
+                          value={routeSelect}
+                          onChange={(e) => setRouteSelect(e.target.value)}
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 focus:outline-none focus:border-charcoal-950 transition-colors"
+                        >
+                          {ROUTE_OPTIONS.map((opt) => (
+                            <option key={opt} value={opt}>
+                              {opt}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="travelMonth"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Preferred Window
+                        </label>
+                        <select
+                          id="travelMonth"
+                          value={travelMonth}
+                          onChange={(e) => setTravelMonth(e.target.value)}
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 focus:outline-none focus:border-charcoal-950 transition-colors"
+                        >
+                          {WINDOWS.map((w) => (
+                            <option key={w} value={w}>
+                              {w}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label
+                          htmlFor="groupSize"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Travelers
+                        </label>
+                        <input
+                          id="groupSize"
+                          type="number"
+                          min={1}
+                          max={50}
+                          value={groupSize}
+                          onChange={(e) => setGroupSize(Number(e.target.value) || 1)}
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 tabular-nums focus:outline-none focus:border-charcoal-950 transition-colors"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="travelStyle"
+                          className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                        >
+                          Traveler Segment
+                        </label>
+                        <select
+                          id="travelStyle"
+                          value={travelStyle}
+                          onChange={(e) => setTravelStyle(e.target.value)}
+                          className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 focus:outline-none focus:border-charcoal-950 transition-colors"
+                        >
+                          {SEGMENTS_OPTS.map((s) => (
+                            <option key={s} value={s}>
+                              {s}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="tripNotes"
+                        className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
+                      >
+                        Notes, Add-Ons or Custom Ideas
+                      </label>
+                      <textarea
+                        id="tripNotes"
+                        rows={3}
+                        value={tripNotes}
+                        onChange={(e) => setTripNotes(e.target.value)}
+                        placeholder="Mention any workshops (Madhubani, Bhagalpuri Silk), visa assistance, or custom dates..."
+                        className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-950 resize-none transition-colors"
+                      />
+                    </div>
+
+                    {error && <p className="text-xs font-medium text-red-700">{error}</p>}
+
+                    <motion.button
+                      whileHover={{ scale: 1.01 }}
+                      whileTap={{ scale: 0.99 }}
+                      type="submit"
+                      className="w-full py-3.5 px-6 rounded-full bg-charcoal-950 text-paper-50 text-sm font-semibold hover:bg-charcoal-800 transition-colors flex items-center justify-center gap-2"
+                    >
+                      Request Transparent Itinerary
+                      <ArrowRight className="w-4 h-4" />
+                    </motion.button>
+                  </motion.form>
+                ) : (
+                  <motion.div
+                    key="success"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-center py-8"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-charcoal-950 text-paper-50 flex items-center justify-center mx-auto">
+                      <Check className="w-6 h-6" />
+                    </div>
+                    <h3 className="mt-4 font-serif text-3xl text-charcoal-950">
+                      Itinerary Request Ready
+                    </h3>
+                    <p className="mt-2.5 text-sm text-charcoal-600 max-w-md mx-auto leading-relaxed">
+                      Thank you, {submitted.name}. Your {submitted.segment} request for “{submitted.route}” ({submitted.size} traveler
+                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Tap below to send it straight to our Patna Route Desk on WhatsApp for fastest confirmation.
+                    </p>
+                    <div className="mt-6 flex flex-wrap justify-center gap-3">
+                      <a
+                        href={submitted.waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-5 py-2.5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors inline-flex items-center gap-1.5"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        Send Directly on WhatsApp
+                      </a>
+                      <button
+                        type="button"
+                        onClick={resetForm}
+                        className="px-5 py-2.5 rounded-full border border-charcoal-300 text-xs font-semibold text-charcoal-950 hover:bg-paper-200 transition-colors"
+                      >
+                        New Inquiry
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
