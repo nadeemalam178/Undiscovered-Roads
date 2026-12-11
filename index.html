@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Undiscovered Roads — Explore the Unexplored</title>
+  <meta name="description" content="Undiscovered Roads is a two-way travel platform redefining multi-day cultural, eco, and heritage tourism in Bihar while offering trusted domestic and international departures." />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <meta name="description" content="Undiscovered Roads curates small-group overland expeditions and custom offbeat road trips across forgotten mountain passes, misty valleys, and stark desert horizons." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,9 +63,9 @@
     .hero-vignette {
       background: linear-gradient(
         180deg,
-        rgba(14, 15, 17, 0.72) 0%,
-        rgba(14, 15, 17, 0.42) 45%,
-        rgba(14, 15, 17, 0.88) 100%
+        rgba(14, 15, 17, 0.78) 0%,
+        rgba(14, 15, 17, 0.48) 45%,
+        rgba(14, 15, 17, 0.92) 100%
       );
     }
 
@@ -99,19 +99,31 @@
     .animate-fade-up {
       animation: fadeSlideUp 0.35s ease-out forwards;
     }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    input[type="range"] {
+      accent-color: #141517;
+    }
   </style>
 </head>
 <body id="top" class="bg-white text-charcoal-900 selection:bg-charcoal-900 selection:text-white">
 
   <!-- =====================================================================
        NAVIGATION BAR
-       LOGO SLOT FOR GITHUB: Replace the <div class="logo-placeholder-mark">
-       with <img src="./logo.png" alt="Undiscovered Roads" class="h-9 w-auto" />
        ===================================================================== -->
   <header id="mainHeader" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-charcoal-900/85 backdrop-blur-md border-b border-white/10 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-
         <!-- Brand Logo -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none">
           <img
@@ -126,12 +138,12 @@
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal-300" aria-label="Primary">
-          <a href="#expeditions" class="hover:text-white transition-colors">Expeditions</a>
-          <a href="#philosophy" class="hover:text-white transition-colors">Philosophy</a>
-          <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
-          <a href="#journal" class="hover:text-white transition-colors">Field Notes</a>
-          <a href="#plan" class="hover:text-white transition-colors">Custom Route</a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-charcoal-300" aria-label="Primary">
+          <a href="#expeditions" class="hover:text-white transition-colors">Circuits & Tours</a>
+          <a href="#builder" class="hover:text-white transition-colors">Trip Builder</a>
+          <a href="#model" class="hover:text-white transition-colors">Two-Way Model</a>
+          <a href="#segments" class="hover:text-white transition-colors">Who We Serve</a>
+          <a href="#plan" class="hover:text-white transition-colors">Contact</a>
         </nav>
 
         <!-- Right Controls -->
@@ -148,10 +160,10 @@
           </button>
 
           <a
-            href="#plan"
+            href="#builder"
             class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal-900 text-xs font-semibold hover:bg-charcoal-200 transition-colors"
           >
-            Plan a Trip
+            Build Your Trip
           </a>
 
           <!-- Mobile menu button -->
@@ -170,18 +182,18 @@
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-charcoal-900 px-4 pt-3 pb-5 space-y-2">
-      <a href="#expeditions" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Expeditions</a>
-      <a href="#philosophy" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Philosophy</a>
-      <a href="#how-it-works" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">How It Works</a>
-      <a href="#journal" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Field Notes</a>
-      <a href="#plan" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Custom Route</a>
+      <a href="#expeditions" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Circuits & Tours</a>
+      <a href="#builder" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Interactive Trip Builder</a>
+      <a href="#model" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Two-Way Model</a>
+      <a href="#segments" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Who We Serve</a>
+      <a href="#plan" class="mobile-nav-link block py-2 text-sm font-medium text-charcoal-200 hover:text-white">Contact & Inquiry</a>
       <div class="pt-3 mt-2 border-t border-white/10 flex items-center gap-2">
-        <a href="tel:+917903143364" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-white/20 text-xs font-medium text-white hover:bg-white/10">
+        <a href="tel:+917903143364" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg border border-white/20 text-xs font-medium text-white hover:bg-white/10">
           <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-          Call Route Desk
+          Call Desk
         </a>
-        <a href="#plan" class="mobile-nav-link flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg bg-white text-charcoal-900 text-xs font-semibold">
-          Plan a Trip
+        <a href="#builder" class="mobile-nav-link flex-1 inline-flex items-center justify-center px-3 py-2.5 rounded-lg bg-white text-charcoal-900 text-xs font-semibold">
+          Build Your Trip
         </a>
       </div>
     </div>
@@ -189,114 +201,150 @@
 
   <main>
     <!-- ===================================================================
-         HERO SECTION (FULL-BLEED CHARCOAL EDITORIAL)
+         HERO SECTION (DYNAMIC TWO-WAY ECOSYSTEM TOGGLE)
          =================================================================== -->
     <section class="relative min-h-[88svh] sm:min-h-[92vh] flex items-end bg-charcoal-950 text-white pt-24 pb-10 sm:pb-16 overflow-hidden">
       <img
-        src="./assets/hero.jpg"
-        alt="Winding mountain highway cutting through misty Himalayan peaks at dawn"
-        class="absolute inset-0 w-full h-full object-cover object-center"
+        id="heroBgImage"
+        src="./assets/nalanda.jpg"
+        alt="Ancient Nalanda Mahavihara ruins and misty horizon at dawn"
+        class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
       />
       <div class="hero-vignette absolute inset-0"></div>
 
       <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-[11px] uppercase tracking-editorial text-charcoal-200 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            Explore the Unexplored · 2026–27 Season
+          <!-- Interactive Two-Way Switcher in Hero -->
+          <div class="inline-flex p-1 rounded-full bg-charcoal-900/80 border border-white/15 backdrop-blur-md mb-6" role="tablist" aria-label="Travel focus mode">
+            <button
+              type="button"
+              data-hero-mode="inbound"
+              class="hero-mode-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-white text-charcoal-900"
+            >
+              Inbound · Discover Bihar
+            </button>
+            <button
+              type="button"
+              data-hero-mode="outbound"
+              class="hero-mode-btn px-4 py-1.5 rounded-full text-xs font-medium transition-colors text-charcoal-300 hover:text-white"
+            >
+              Outbound · India &amp; Global
+            </button>
           </div>
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-white">
-            Take the road the maps forgot.
+
+          <h1 id="heroHeadline" class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] text-white">
+            Explore Bihar beyond the one-day stop.
           </h1>
-          <p class="mt-5 text-base sm:text-lg text-charcoal-200 max-w-xl leading-relaxed font-light">
-            Small-group overland expeditions and slow-travel road trips crafted for curious travelers—across high-altitude passes, cloud forests, and silent salt flats.
+          <p id="heroSubcopy" class="mt-5 text-base sm:text-lg text-charcoal-200 max-w-xl leading-relaxed font-light">
+            Multi-day heritage, spiritual, wildlife, and craft circuits across Bihar—paired with transparent domestic and international tours departing directly from Patna.
           </p>
 
           <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
             <a
+              id="heroPrimaryCta"
               href="#expeditions"
               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-charcoal-900 text-sm font-semibold hover:bg-charcoal-200 transition-colors"
             >
-              Explore Expeditions
+              Explore Bihar Circuits
               <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
             </a>
             <a
-              href="#plan"
+              href="#builder"
               class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 bg-charcoal-900/40 backdrop-blur-sm text-white text-sm font-medium hover:bg-white/10 transition-colors"
             >
-              Design a Custom Route
+              Build Custom Trip
             </a>
           </div>
         </div>
 
-        <!-- Minimal Editorial Metrics Strip -->
-        <div class="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <!-- Animated Impact Metrics Strip -->
+        <div id="impactMetrics" class="mt-12 sm:mt-14 pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           <div>
-            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">14+</p>
-            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Offbeat Routes</p>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <span class="stat-counter" data-target="500" data-suffix="+">500+</span>
+            </p>
+            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Local Livelihoods Target</p>
           </div>
           <div>
-            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Max 8</p>
-            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Travelers Per Convoy</p>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <span class="stat-counter" data-target="4" data-suffix=" Circuits">4 Circuits</span>
+            </p>
+            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">3–5 Night Bihar Trails</p>
           </div>
           <div>
-            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">100%</p>
-            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Local Route Captains</p>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
+              <span class="stat-counter" data-target="100" data-suffix="%">100%</span>
+            </p>
+            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Transparent Pricing</p>
           </div>
           <div>
-            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Zero</p>
-            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">Tourist-Trap Stops</p>
+            <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">24/7</p>
+            <p class="text-xs uppercase tracking-editorial text-charcoal-400 mt-1">On-Ground &amp; Digital Support</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         EXPEDITIONS SECTION (CRISP WHITE + INTERACTIVE FILTERS)
+         DYNAMIC JOURNEYS & CIRCUITS EXPLORER
          =================================================================== -->
-    <section id="expeditions" class="py-20 sm:py-28 bg-white">
+    <section id="expeditions" class="py-16 sm:py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Header -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-charcoal-200">
+        <!-- Section Header + Direction Switcher -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-charcoal-200">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Curated Expeditions</p>
+            <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Destination Portfolio</p>
             <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal-900">
-              Routes built for the unhurried.
+              Two-way journeys, one trusted platform.
             </h2>
           </div>
-          <p class="text-sm sm:text-base text-charcoal-500 max-w-md leading-relaxed">
-            Every expedition is scouted in person, paced for photography and conversation, and supported by a dedicated 4x4 expedition crew.
-          </p>
+
+          <!-- Inbound / Outbound / All Segmented Switcher -->
+          <div id="directionTabs" class="inline-flex p-1 rounded-full bg-charcoal-100 border border-charcoal-200 self-start lg:self-auto">
+            <button type="button" data-direction="all" class="dir-tab px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white">
+              All Journeys
+            </button>
+            <button type="button" data-direction="Inbound" class="dir-tab px-4 py-2 rounded-full text-xs font-medium transition-colors text-charcoal-600 hover:text-charcoal-900">
+              Inbound: Bihar
+            </button>
+            <button type="button" data-direction="Outbound" class="dir-tab px-4 py-2 rounded-full text-xs font-medium transition-colors text-charcoal-600 hover:text-charcoal-900">
+              Outbound: India &amp; Global
+            </button>
+          </div>
         </div>
 
-        <!-- Filter Bar -->
-        <div class="mt-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <!-- Terrain Filter Pills -->
-          <div id="terrainFilters" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-1 sm:pb-0 -mx-1 px-1" role="group" aria-label="Filter expeditions by terrain">
-            <button type="button" data-terrain="all" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white">
-              All Routes
+        <!-- Category Filter Pills + Controls -->
+        <div class="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div id="categoryFilters" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-2 pb-1 sm:pb-0 -mx-1 px-1" role="group" aria-label="Filter journeys by category">
+            <button type="button" data-category="all" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white">
+              All Categories
             </button>
-            <button type="button" data-terrain="High Altitude" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
-              High Altitude
+            <button type="button" data-category="Buddhist & Jain" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
+              Buddhist &amp; Jain
             </button>
-            <button type="button" data-terrain="Rainforest" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
-              Rainforest & Mist
+            <button type="button" data-category="Spiritual & Sufi" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
+              Ramayana, Sikh &amp; Sufi
             </button>
-            <button type="button" data-terrain="Desert & Salt" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
-              Desert & Salt
+            <button type="button" data-category="Eco & Wildlife" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
+              Eco &amp; Wildlife
+            </button>
+            <button type="button" data-category="Craft & Village" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
+              Craft &amp; Village
+            </button>
+            <button type="button" data-category="Regional & Global" class="filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200">
+              Regional &amp; Global
             </button>
           </div>
 
-          <!-- Duration & Search -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             <select
-              id="durationFilter"
-              aria-label="Filter by duration"
-              class="px-3.5 py-2 rounded-full border border-charcoal-200 bg-white text-xs font-medium text-charcoal-800 focus:outline-none focus:border-charcoal-900"
+              id="sortSelect"
+              aria-label="Sort journeys"
+              class="px-3.5 py-2.5 sm:py-2 rounded-full border border-charcoal-200 bg-white text-xs font-medium text-charcoal-800 focus:outline-none focus:border-charcoal-900"
             >
-              <option value="all">Any Duration</option>
-              <option value="short">4 – 6 Days</option>
-              <option value="long">7 – 10 Days</option>
+              <option value="featured">Sort: Featured</option>
+              <option value="days-asc">Duration: Shortest First</option>
+              <option value="price-asc">Price: Low to High</option>
             </select>
 
             <div class="relative">
@@ -304,8 +352,8 @@
               <input
                 id="searchInput"
                 type="text"
-                placeholder="Search Spiti, Meghalaya, Kutch..."
-                class="w-full sm:w-56 pl-9 pr-4 py-2 rounded-full border border-charcoal-200 bg-white text-xs text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900"
+                placeholder="Search Nalanda, Valmiki, Bhutan..."
+                class="w-full sm:w-60 pl-9 pr-4 py-2.5 sm:py-2 rounded-full border border-charcoal-200 bg-white text-xs text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900"
               />
             </div>
           </div>
@@ -313,104 +361,174 @@
 
         <!-- Results Counter -->
         <div class="mt-5 flex items-center justify-between text-xs text-charcoal-500">
-          <span id="resultsCount">Showing 6 expeditions</span>
+          <span id="resultsCount">Showing 8 journeys</span>
           <button id="resetFiltersBtn" type="button" class="hidden text-charcoal-900 font-medium underline underline-offset-4 hover:text-charcoal-600">
             Reset filters
           </button>
         </div>
 
-        <!-- Expedition Cards Grid -->
-        <div id="expeditionsGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          <!-- Rendered dynamically by JS -->
+        <!-- Cards Grid -->
+        <div id="expeditionsGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Rendered dynamically -->
         </div>
 
         <!-- Empty State -->
         <div id="emptyExpeditions" class="hidden mt-12 py-16 text-center border border-dashed border-charcoal-200 rounded-2xl bg-charcoal-50">
           <i data-lucide="compass" class="w-8 h-8 text-charcoal-400 mx-auto"></i>
-          <h3 class="mt-3 text-base font-semibold text-charcoal-900">No routes match those filters</h3>
-          <p class="mt-1 text-sm text-charcoal-500">Try clearing your search or pitch us a custom itinerary below.</p>
+          <h3 class="mt-3 text-base font-semibold text-charcoal-900">No circuits match those filters</h3>
+          <p class="mt-1 text-sm text-charcoal-500">Try clearing your search or configure a custom trip below.</p>
           <button id="emptyResetBtn" type="button" class="mt-5 px-5 py-2.5 rounded-full bg-charcoal-900 text-white text-xs font-semibold hover:bg-charcoal-700 transition-colors">
-            Show All Routes
+            Show All Journeys
           </button>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         PHILOSOPHY & ROUTE MOOD SELECTOR (DEEP CHARCOAL SECTION)
+         INTERACTIVE TRIP & CIRCUIT BUILDER (LIVE CONFIGURATOR)
          =================================================================== -->
-    <section id="philosophy" class="py-20 sm:py-28 bg-charcoal-900 text-white">
+    <section id="builder" class="py-16 sm:py-24 bg-charcoal-900 text-white reveal">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-5">
-            <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-400">Our Philosophy</p>
-            <h2 class="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-white">
-              Less checklist. More horizon.
-            </h2>
-            <p class="mt-5 text-sm sm:text-base text-charcoal-300 leading-relaxed">
-              Most travel companies rush you from one crowded viewpoint to the next. Undiscovered Roads was founded on a quieter belief: the best moments happen on the unmarked turnoffs between destinations.
-            </p>
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-400">Interactive Trip Builder</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            Configure your itinerary &amp; transparent estimate live.
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-charcoal-300 leading-relaxed">
+            Mix Bihar’s cultural circuits with authentic artisan add-ons—or customize an outbound departure with zero hidden charges.
+          </p>
+        </div>
 
-            <!-- Interactive Quick Mood Jump -->
-            <div class="mt-8 p-5 rounded-2xl bg-charcoal-850 border border-white/10">
-              <p class="text-xs uppercase tracking-editorial text-charcoal-400 font-semibold">Find Your Pace</p>
-              <p class="text-sm text-white font-medium mt-1">Which landscape is calling you right now?</p>
-              <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <button type="button" data-mood-terrain="High Altitude" class="mood-jump-btn px-3 py-2.5 rounded-xl border border-white/15 bg-charcoal-800 hover:bg-white hover:text-charcoal-900 text-xs font-medium text-left transition-colors">
-                  <span class="block font-semibold">Thin Air</span>
-                  <span class="text-[11px] opacity-70">High Passes</span>
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Configurator Controls -->
+          <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-charcoal-850 border border-white/10 space-y-7">
+            <!-- Step 1: Direction -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-editorial text-charcoal-400 mb-3">1. Journey Type</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" data-cfg-dir="inbound" class="cfg-dir-btn p-3.5 rounded-2xl border text-left transition-colors bg-white text-charcoal-900 border-white">
+                  <span class="block text-sm font-semibold">Inbound: Bihar</span>
+                  <span class="block text-[11px] opacity-75 mt-0.5">Multi-day circuits &amp; village life</span>
                 </button>
-                <button type="button" data-mood-terrain="Rainforest" class="mood-jump-btn px-3 py-2.5 rounded-xl border border-white/15 bg-charcoal-800 hover:bg-white hover:text-charcoal-900 text-xs font-medium text-left transition-colors">
-                  <span class="block font-semibold">Cloud & Rain</span>
-                  <span class="text-[11px] opacity-70">Misty Hills</span>
+                <button type="button" data-cfg-dir="outbound" class="cfg-dir-btn p-3.5 rounded-2xl border text-left transition-colors bg-charcoal-800 text-white border-white/10 hover:border-white/30">
+                  <span class="block text-sm font-semibold">Outbound: From Bihar</span>
+                  <span class="block text-[11px] opacity-75 mt-0.5">India, Nepal, Bhutan &amp; global</span>
                 </button>
-                <button type="button" data-mood-terrain="Desert & Salt" class="mood-jump-btn px-3 py-2.5 rounded-xl border border-white/15 bg-charcoal-800 hover:bg-white hover:text-charcoal-900 text-xs font-medium text-left transition-colors">
-                  <span class="block font-semibold">Open Silence</span>
-                  <span class="text-[11px] opacity-70">Salt & Sand</span>
+              </div>
+            </div>
+
+            <!-- Step 2: Traveler Profile -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-editorial text-charcoal-400 mb-3">2. Traveler Profile</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" data-cfg-seg="Spiritual & Cultural" class="cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors bg-white text-charcoal-900 border-white">
+                  Spiritual &amp; Heritage
+                </button>
+                <button type="button" data-cfg-seg="Bihar Diaspora / NRI" class="cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-colors bg-charcoal-800 text-charcoal-200 border-white/10 hover:border-white/30">
+                  Diaspora &amp; NRI
+                </button>
+                <button type="button" data-cfg-seg="Family & Youth" class="cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-colors bg-charcoal-800 text-charcoal-200 border-white/10 hover:border-white/30">
+                  Family / Couple
+                </button>
+                <button type="button" data-cfg-seg="Institutional & Group" class="cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-colors bg-charcoal-800 text-charcoal-200 border-white/10 hover:border-white/30">
+                  College / Corporate
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Duration & Group Size Sliders -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="uppercase tracking-editorial text-charcoal-400 font-semibold">3. Duration</span>
+                  <span id="cfgDaysLabel" class="font-semibold text-white">4 Nights / 5 Days</span>
+                </div>
+                <input id="cfgDays" type="range" min="2" max="10" value="5" class="w-full cursor-pointer accent-white" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="uppercase tracking-editorial text-charcoal-400 font-semibold">4. Travelers</span>
+                  <span id="cfgGuestsLabel" class="font-semibold text-white">2 Travelers</span>
+                </div>
+                <input id="cfgGuests" type="range" min="1" max="15" value="2" class="w-full cursor-pointer accent-white" />
+              </div>
+            </div>
+
+            <!-- Step 4: Authentic Add-Ons -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-editorial text-charcoal-400 mb-3">5. Authentic Add-On Experiences</label>
+              <div id="cfgAddons" class="flex flex-wrap gap-2">
+                <button type="button" data-addon="Madhubani Art Workshop" data-cost="1200" class="cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors">
+                  + Madhubani Art Workshop
+                </button>
+                <button type="button" data-addon="Bhagalpuri Silk Loom Visit" data-cost="900" class="cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors">
+                  + Bhagalpuri Silk Loom Visit
+                </button>
+                <button type="button" data-addon="Litti Chokha & Makhana Trail" data-cost="800" class="cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors">
+                  + Litti Chokha &amp; Makhana Trail
+                </button>
+                <button type="button" data-addon="Sufi & Folk Music Evening" data-cost="1100" class="cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors">
+                  + Sufi &amp; Folk Evening
+                </button>
+                <button type="button" data-addon="Visa & Flight Concierge" data-cost="1500" class="cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors">
+                  + Visa &amp; Flight Concierge
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- 3 Editorial Pillars -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div class="p-6 rounded-2xl bg-charcoal-850 border border-white/10 flex flex-col justify-between">
+          <!-- Right Live Summary Card -->
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-white text-charcoal-900 shadow-xl">
+            <div class="flex items-center justify-between border-b border-charcoal-200 pb-4">
               <div>
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
-                  <i data-lucide="users" class="w-5 h-5"></i>
-                </div>
-                <h3 class="mt-5 text-base font-semibold text-white">Intimate Convoys</h3>
-                <p class="mt-2.5 text-sm text-charcoal-300 leading-relaxed">
-                  Strictly capped at 6 to 8 travelers per departure so we stay nimble, quiet, and welcome in remote villages.
-                </p>
+                <p class="text-[10px] uppercase tracking-editorial text-charcoal-500 font-semibold">Live Trip Blueprint</p>
+                <h3 id="cfgSummaryTitle" class="text-xl font-semibold tracking-tight text-charcoal-900 mt-1">Bihar Heritage &amp; Craft Circuit</h3>
               </div>
-              <span class="mt-6 text-[11px] uppercase tracking-editorial text-charcoal-500">01 / Scale</span>
+              <span id="cfgBadge" class="px-3 py-1 rounded-full bg-charcoal-900 text-white text-[11px] font-semibold">Inbound</span>
             </div>
 
-            <div class="p-6 rounded-2xl bg-charcoal-850 border border-white/10 flex flex-col justify-between">
-              <div>
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
-                  <i data-lucide="map" class="w-5 h-5"></i>
-                </div>
-                <h3 class="mt-5 text-base font-semibold text-white">Unscripted Stops</h3>
-                <p class="mt-2.5 text-sm text-charcoal-300 leading-relaxed">
-                  Built-in buffer hours every day for roadside chai, golden-hour detours, and conversations with local elders.
-                </p>
+            <div class="mt-5 space-y-3 text-sm">
+              <div class="flex justify-between text-charcoal-600">
+                <span>Recommended Stops</span>
+                <span id="cfgStops" class="font-medium text-charcoal-900 text-right max-w-[60%]">Bodh Gaya, Rajgir, Nalanda, Madhubani</span>
               </div>
-              <span class="mt-6 text-[11px] uppercase tracking-editorial text-charcoal-500">02 / Rhythm</span>
+              <div class="flex justify-between text-charcoal-600">
+                <span>Duration &amp; Group</span>
+                <span id="cfgMeta" class="font-medium text-charcoal-900">5 Days · 2 Travelers</span>
+              </div>
+              <div class="flex justify-between text-charcoal-600">
+                <span>Selected Add-Ons</span>
+                <span id="cfgAddonList" class="font-medium text-charcoal-900 text-right max-w-[60%]">None selected</span>
+              </div>
             </div>
 
-            <div class="p-6 rounded-2xl bg-charcoal-850 border border-white/10 flex flex-col justify-between">
-              <div>
-                <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
-                  <i data-lucide="home" class="w-5 h-5"></i>
-                </div>
-                <h3 class="mt-5 text-base font-semibold text-white">Local-First Stays</h3>
-                <p class="mt-2.5 text-sm text-charcoal-300 leading-relaxed">
-                  Family-run stone homestays, architectural eco-cabins, and boutique desert camps—zero chain hotels.
-                </p>
+            <div class="mt-6 p-4 rounded-2xl bg-charcoal-50 border border-charcoal-200">
+              <div class="flex items-baseline justify-between">
+                <span class="text-xs uppercase tracking-editorial text-charcoal-500 font-semibold">Estimated Total</span>
+                <span id="cfgTotalPrice" class="text-2xl sm:text-3xl font-semibold tracking-tight text-charcoal-900">₹38,000</span>
               </div>
-              <span class="mt-6 text-[11px] uppercase tracking-editorial text-charcoal-500">03 / Roots</span>
+              <p id="cfgPerPerson" class="text-xs text-charcoal-500 mt-1 text-right">Approx. ₹19,000 / traveler · 100% transparent pricing</p>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+              <button
+                id="cfgApplyToFormBtn"
+                type="button"
+                class="flex-1 py-3 px-5 rounded-full bg-charcoal-900 text-white text-xs font-semibold hover:bg-charcoal-700 transition-colors flex items-center justify-center gap-1.5"
+              >
+                Lock This Blueprint
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+              <a
+                id="cfgWhatsappLink"
+                href="https://wa.me/917903143364"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 py-3 px-5 rounded-full border border-charcoal-300 text-charcoal-900 text-xs font-semibold hover:bg-charcoal-100 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                WhatsApp Desk
+              </a>
             </div>
           </div>
         </div>
@@ -418,129 +536,156 @@
     </section>
 
     <!-- ===================================================================
-         HOW IT WORKS (WARM OFF-WHITE SECTION)
+         TWO-WAY MODEL: COMPARISON & GI ARTISAN NETWORK
          =================================================================== -->
-    <section id="how-it-works" class="py-20 sm:py-28 bg-charcoal-50 border-y border-charcoal-200">
+    <section id="model" class="py-16 sm:py-24 bg-charcoal-50 border-y border-charcoal-200 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Innovation &amp; Impact</p>
+            <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal-900">
+              Built for trust. Rooted in community.
+            </h2>
+          </div>
+
+          <!-- Interactive Switcher: Comparison vs Artisan Network -->
+          <div class="inline-flex p-1 rounded-full bg-white border border-charcoal-200 self-start">
+            <button type="button" data-model-view="compare" class="model-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal-900 text-white transition-colors">
+              Why We’re Different
+            </button>
+            <button type="button" data-model-view="artisans" class="model-tab-btn px-4 py-2 rounded-full text-xs font-medium text-charcoal-600 hover:text-charcoal-900 transition-colors">
+              GI Crafts &amp; Community
+            </button>
+          </div>
+        </div>
+
+        <!-- View 1: Comparison Table (Page 5 of Pitch Deck) -->
+        <div id="modelCompareView" class="mt-10 bg-white rounded-3xl border border-charcoal-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-charcoal-900 text-white text-xs uppercase tracking-editorial">
+                  <th class="py-4 px-6 font-semibold">Feature</th>
+                  <th class="py-4 px-6 font-semibold text-charcoal-300">Traditional Agencies</th>
+                  <th class="py-4 px-6 font-semibold">Undiscovered Roads</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-charcoal-200 text-sm">
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-charcoal-900">Travel Style</td>
+                  <td class="py-4 px-6 text-charcoal-500">Standard bus tours &amp; rushed sightseeing</td>
+                  <td class="py-4 px-6 font-medium text-charcoal-900">Immersive storytelling, food &amp; craft walks</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-charcoal-900">Bihar Stays</td>
+                  <td class="py-4 px-6 text-charcoal-500">1–2 day limited trips (Bodh Gaya / Rajgir)</td>
+                  <td class="py-4 px-6 font-medium text-charcoal-900">3–5 day interconnected multi-circuit journeys</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-charcoal-900">Pricing Clarity</td>
+                  <td class="py-4 px-6 text-charcoal-500">Hidden fees &amp; variable on-spot costs</td>
+                  <td class="py-4 px-6 font-medium text-charcoal-900">100% transparent pricing &amp; clear inclusions</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-charcoal-900">Community Share</td>
+                  <td class="py-4 px-6 text-charcoal-500">Intermediaries capture majority margins</td>
+                  <td class="py-4 px-6 font-medium text-charcoal-900">Direct revenue sharing with local artisans &amp; hosts</td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-6 font-semibold text-charcoal-900">Support Level</td>
+                  <td class="py-4 px-6 text-charcoal-500">Basic booking assistance</td>
+                  <td class="py-4 px-6 font-medium text-charcoal-900">24/7 on-ground &amp; digital trip support</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 2: GI Crafts & Community Network (Page 4 & 8 of Pitch Deck) -->
+        <div id="modelArtisansView" class="hidden mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal-400 font-semibold">GI-Tagged Craft</span>
+            <h3 class="mt-2 text-lg font-semibold text-charcoal-900">Bhagalpuri Silk &amp; Madhubani Art</h3>
+            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
+              Visit master weavers in Bhagalpur and Mithila painting studios in Madhubani with direct, fair-margin craft purchases.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal-400 font-semibold">Culinary Heritage</span>
+            <h3 class="mt-2 text-lg font-semibold text-charcoal-900">Makhana, Litti Chokha &amp; Lac</h3>
+            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
+              Experience authentic culinary trails, fox-nut harvesting stories, traditional lac bangle making, and evening folk music.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal-400 font-semibold">Verified Network</span>
+            <h3 class="mt-2 text-lg font-semibold text-charcoal-900">Certified Guides &amp; Homestays</h3>
+            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
+              Every driver, local storyteller, and stone or village homestay is vetted for safety, warmth, and cultural authenticity.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         WHO WE SERVE (INTERACTIVE CUSTOMER SEGMENTS TABS)
+         =================================================================== -->
+    <section id="segments" class="py-16 sm:py-24 bg-white reveal">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">How It Works</p>
+          <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Who We Serve</p>
           <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal-900">
-            From first spark to open throttle.
+            Tailored for four distinct traveler journeys.
           </h2>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
-            <span class="text-xs font-semibold tracking-editorial text-charcoal-400">STEP 01</span>
-            <h3 class="mt-3 text-base font-semibold text-charcoal-900">Pick or Pitch a Route</h3>
-            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
-              Join one of our fixed-date small-group convoys or request a private custom road trip built around your calendar.
-            </p>
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 flex flex-col gap-2.5" id="segmentTabs">
+            <button type="button" data-seg-idx="0" class="seg-tab text-left p-4 rounded-2xl border bg-charcoal-900 text-white border-charcoal-900 transition-colors">
+              <span class="block text-sm font-semibold">Spiritual &amp; Cultural Tourists</span>
+              <span class="block text-xs opacity-75 mt-0.5">SE Asia (Japan, Sri Lanka, Thailand) &amp; domestic pilgrims</span>
+            </button>
+            <button type="button" data-seg-idx="1" class="seg-tab text-left p-4 rounded-2xl border bg-charcoal-50 text-charcoal-900 border-charcoal-200 hover:border-charcoal-400 transition-colors">
+              <span class="block text-sm font-semibold">Bihar Diaspora &amp; NRIs</span>
+              <span class="block text-xs opacity-75 mt-0.5">Rooted heritage &amp; safe village reconnection trips</span>
+            </button>
+            <button type="button" data-seg-idx="2" class="seg-tab text-left p-4 rounded-2xl border bg-charcoal-50 text-charcoal-900 border-charcoal-200 hover:border-charcoal-400 transition-colors">
+              <span class="block text-sm font-semibold">Outbound Families &amp; Youth</span>
+              <span class="block text-xs opacity-75 mt-0.5">Transparent domestic &amp; international holidays from Bihar</span>
+            </button>
+            <button type="button" data-seg-idx="3" class="seg-tab text-left p-4 rounded-2xl border bg-charcoal-50 text-charcoal-900 border-charcoal-200 hover:border-charcoal-400 transition-colors">
+              <span class="block text-sm font-semibold">Institutional &amp; Student Groups</span>
+              <span class="block text-xs opacity-75 mt-0.5">Schools, universities &amp; corporate heritage retreats</span>
+            </button>
           </div>
-          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
-            <span class="text-xs font-semibold tracking-editorial text-charcoal-400">STEP 02</span>
-            <h3 class="mt-3 text-base font-semibold text-charcoal-900">15-Min Route Call</h3>
-            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
-              Speak directly with the route captain to align on pace, altitude comfort, vehicle choice, and photography goals.
-            </p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
-            <span class="text-xs font-semibold tracking-editorial text-charcoal-400">STEP 03</span>
-            <h3 class="mt-3 text-base font-semibold text-charcoal-900">Field Brief & Permits</h3>
-            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
-              We handle inner-line permits, 4x4 readiness, offline GPS maps, and send you a crisp packing & weather dossier.
-            </p>
-          </div>
-          <div class="bg-white p-6 rounded-2xl border border-charcoal-200">
-            <span class="text-xs font-semibold tracking-editorial text-charcoal-400">STEP 04</span>
-            <h3 class="mt-3 text-base font-semibold text-charcoal-900">Hit the Open Road</h3>
-            <p class="mt-2 text-sm text-charcoal-500 leading-relaxed">
-              Meet the crew at the trailhead with backup support, radio comms, and a curated stays list already locked in.
-            </p>
+
+          <div id="segmentDetailCard" class="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-charcoal-900 text-white min-h-[260px] flex flex-col justify-between">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         FIELD NOTES / TRAVELER DISPATCHES (WHITE SECTION + CAROUSEL)
+         PLAN A TRIP / DIRECT ROUTE DESK INQUIRY
          =================================================================== -->
-    <section id="journal" class="py-20 sm:py-28 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Field Notes</p>
-            <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal-900">
-              Dispatches from past convoys.
-            </h2>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button
-              id="prevDispatchBtn"
-              type="button"
-              aria-label="Previous traveler story"
-              class="w-10 h-10 rounded-full border border-charcoal-200 flex items-center justify-center text-charcoal-800 hover:bg-charcoal-900 hover:text-white hover:border-charcoal-900 transition-colors"
-            >
-              <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            </button>
-            <button
-              id="nextDispatchBtn"
-              type="button"
-              aria-label="Next traveler story"
-              class="w-10 h-10 rounded-full border border-charcoal-200 flex items-center justify-center text-charcoal-800 hover:bg-charcoal-900 hover:text-white hover:border-charcoal-900 transition-colors"
-            >
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
-          </div>
-        </div>
-
-        <div id="dispatchCard" class="mt-10 p-8 sm:p-12 rounded-3xl bg-charcoal-900 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Populated dynamically by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         PLAN A TRIP / CUSTOM ROUTE INQUIRY FORM
-         =================================================================== -->
-    <section id="plan" class="py-20 sm:py-28 bg-charcoal-50 border-t border-charcoal-200">
+    <section id="plan" class="py-16 sm:py-24 bg-charcoal-50 border-t border-charcoal-200 reveal">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <!-- Left Copy -->
+          <!-- Left Copy + Direct Route Desk Card -->
           <div class="lg:col-span-5">
             <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500">Start Planning</p>
             <h2 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-charcoal-900">
-              Ready for your next unmarked road?
+              Plan your Bihar circuit or global departure.
             </h2>
             <p class="mt-4 text-sm sm:text-base text-charcoal-500 leading-relaxed">
-              Tell us which expedition caught your eye—or describe the kind of terrain, pace, and window you have in mind. Our route desk replies within 24 hours with a tailored brief.
+              Share your preferred circuit, outbound destination, or group dates. Our Patna route desk responds within 24 hours with a transparent, zero-hidden-fee itinerary.
             </p>
 
-            <div class="mt-8 space-y-4 text-sm text-charcoal-700">
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-charcoal-900 text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="shield-check" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-charcoal-900">Zero-Obligation Route Brief</p>
-                  <p class="text-xs text-charcoal-500 mt-0.5">Get a full day-by-day PDF & cost breakdown before you commit.</p>
-                </div>
-              </div>
-              <div class="flex items-start gap-3">
-                <div class="w-8 h-8 rounded-lg bg-charcoal-900 text-white flex items-center justify-center shrink-0 mt-0.5">
-                  <i data-lucide="compass" class="w-4 h-4"></i>
-                </div>
-                <div>
-                  <p class="font-semibold text-charcoal-900">Private or Small-Group</p>
-                  <p class="text-xs text-charcoal-500 mt-0.5">Join a fixed convoy solo or book a private 4x4 for your circle.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Direct Contact Card (from Undiscovered Roads Card) -->
+            <!-- Direct Contact Card (from Official Card) -->
             <div class="mt-8 p-6 rounded-2xl bg-charcoal-900 text-white border border-charcoal-800">
-              <p class="text-[10px] uppercase tracking-editorial text-charcoal-400">Direct Route Desk</p>
+              <p class="text-[10px] uppercase tracking-editorial text-charcoal-400">Direct Route Desk · Patna</p>
               <p class="mt-1.5 text-base font-semibold text-white">Purushottam Bihari Sharma</p>
               <div class="mt-4 space-y-2.5 text-sm text-charcoal-200">
                 <div class="flex items-center gap-2.5">
@@ -555,6 +700,17 @@
                   <i data-lucide="mail" class="w-4 h-4 text-charcoal-400 shrink-0"></i>
                   <a href="mailto:purshottamkumar66@gmail.com" class="hover:text-white transition-colors break-all">purshottamkumar66@gmail.com</a>
                 </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/10">
+                <a
+                  href="https://wa.me/917903143364?text=Hi%20Undiscovered%20Roads%2C%20I%27d%20like%20to%20plan%20a%20journey."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-charcoal-900 text-xs font-semibold hover:bg-charcoal-200 transition-colors"
+                >
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  Message on WhatsApp
+                </a>
               </div>
             </div>
           </div>
@@ -571,18 +727,18 @@
                       name="fullName"
                       type="text"
                       required
-                      placeholder="Aarav Sharma"
+                      placeholder="Your full name"
                       class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900"
                     />
                   </div>
                   <div>
-                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Email Address *</label>
+                    <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Email or Phone *</label>
                     <input
                       id="email"
                       name="email"
-                      type="email"
+                      type="text"
                       required
-                      placeholder="you@example.com"
+                      placeholder="you@example.com or +91..."
                       class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900"
                     />
                   </div>
@@ -590,19 +746,21 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label for="routeSelect" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Expedition / Route</label>
+                    <label for="routeSelect" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Circuit or Package</label>
                     <select
                       id="routeSelect"
                       name="routeSelect"
                       class="w-full px-4 py-3 rounded-xl border border-charcoal-200 bg-white text-sm text-charcoal-900 focus:outline-none focus:border-charcoal-900"
                     >
-                      <option value="Custom Route — Pitch My Own">Custom Route — Pitch My Own</option>
-                      <option value="Spiti High-Altitude Loop (8 Days)">Spiti High-Altitude Loop (8 Days)</option>
-                      <option value="Meghalaya Cloud & Waterfall Trail (6 Days)">Meghalaya Cloud & Waterfall Trail (6 Days)</option>
-                      <option value="Rann of Kutch Twilight Overland (5 Days)">Rann of Kutch Twilight Overland (5 Days)</option>
-                      <option value="Zanskar Valley Frontier Drive (9 Days)">Zanskar Valley Frontier Drive (9 Days)</option>
-                      <option value="Cherrapunji to Dawki Mist Drive (5 Days)">Cherrapunji to Dawki Mist Drive (5 Days)</option>
-                      <option value="Little Rann & Mandvi Coastline (6 Days)">Little Rann & Mandvi Coastline (6 Days)</option>
+                      <option value="Custom Route — Built via Configurator">Custom Route — Built via Configurator</option>
+                      <option value="Buddhist & Jain Circuit (4 Days)">Buddhist &amp; Jain Circuit (4 Days)</option>
+                      <option value="Ramayana, Sikh & Sufi Trail (4 Days)">Ramayana, Sikh &amp; Sufi Trail (4 Days)</option>
+                      <option value="Eco & Wildlife Circuit (5 Days)">Eco &amp; Wildlife Circuit (5 Days)</option>
+                      <option value="Craft, Handloom & Village Circuit (4 Days)">Craft, Handloom &amp; Village Circuit (4 Days)</option>
+                      <option value="Darjeeling & Sikkim Mist Escape (6 Days)">Darjeeling &amp; Sikkim Mist Escape (6 Days)</option>
+                      <option value="Nepal & Bhutan Cultural Overland (7 Days)">Nepal &amp; Bhutan Cultural Overland (7 Days)</option>
+                      <option value="Varanasi & Kolkata Heritage Trail (4 Days)">Varanasi &amp; Kolkata Heritage Trail (4 Days)</option>
+                      <option value="Kerala, Himachal, Dubai or Thailand (7 Days)">Kerala, Himachal, Dubai or Thailand (7 Days)</option>
                     </select>
                   </div>
                   <div>
@@ -629,32 +787,33 @@
                       name="groupSize"
                       type="number"
                       min="1"
-                      max="16"
+                      max="50"
                       value="2"
                       class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm text-charcoal-900 focus:outline-none focus:border-charcoal-900"
                     />
                   </div>
                   <div>
-                    <label for="travelStyle" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Convoy Format</label>
+                    <label for="travelStyle" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Traveler Segment</label>
                     <select
                       id="travelStyle"
                       name="travelStyle"
                       class="w-full px-4 py-3 rounded-xl border border-charcoal-200 bg-white text-sm text-charcoal-900 focus:outline-none focus:border-charcoal-900"
                     >
-                      <option value="Join Small-Group Convoy">Join Small-Group Convoy</option>
-                      <option value="Private 4x4 Expedition">Private 4x4 Expedition</option>
-                      <option value="Self-Drive Guided Convoy">Self-Drive Guided Convoy</option>
+                      <option value="Spiritual & Cultural">Spiritual &amp; Cultural</option>
+                      <option value="Bihar Diaspora / NRI">Bihar Diaspora / NRI</option>
+                      <option value="Outbound Family / Couple">Outbound Family / Couple</option>
+                      <option value="School / University / Corporate">School / University / Corporate</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label for="tripNotes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Notes or Custom Ideas</label>
+                  <label for="tripNotes" class="block text-xs font-semibold uppercase tracking-wider text-charcoal-600 mb-1.5">Notes, Add-Ons or Custom Ideas</label>
                   <textarea
                     id="tripNotes"
                     name="tripNotes"
                     rows="3"
-                    placeholder="Share your pace, photography interests, or any specific offbeat stops you'd love to include..."
+                    placeholder="Mention any workshops (Madhubani, Bhagalpuri Silk), visa assistance, or custom dates..."
                     class="w-full px-4 py-3 rounded-xl border border-charcoal-200 text-sm text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900 resize-none"
                   ></textarea>
                 </div>
@@ -665,7 +824,7 @@
                   type="submit"
                   class="w-full py-3.5 px-6 rounded-full bg-charcoal-900 text-white text-sm font-semibold hover:bg-charcoal-700 transition-colors flex items-center justify-center gap-2"
                 >
-                  Request Route Dossier
+                  Request Transparent Itinerary
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
               </form>
@@ -675,15 +834,27 @@
                 <div class="w-12 h-12 rounded-full bg-charcoal-900 text-white flex items-center justify-center mx-auto">
                   <i data-lucide="check" class="w-6 h-6"></i>
                 </div>
-                <h3 class="mt-4 text-xl font-semibold text-charcoal-900">Route Brief Requested</h3>
+                <h3 class="mt-4 text-xl font-semibold text-charcoal-900">Itinerary Request Ready</h3>
                 <p id="inquirySuccessText" class="mt-2 text-sm text-charcoal-500 max-w-md mx-auto leading-relaxed"></p>
-                <button
-                  id="newInquiryBtn"
-                  type="button"
-                  class="mt-6 px-5 py-2.5 rounded-full border border-charcoal-300 text-xs font-semibold text-charcoal-900 hover:bg-charcoal-100 transition-colors"
-                >
-                  Send Another Inquiry
-                </button>
+                <div class="mt-6 flex flex-wrap justify-center gap-3">
+                  <a
+                    id="successWhatsappBtn"
+                    href="https://wa.me/917903143364"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-5 py-2.5 rounded-full bg-charcoal-900 text-white text-xs font-semibold hover:bg-charcoal-700 transition-colors inline-flex items-center gap-1.5"
+                  >
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    Send Directly on WhatsApp
+                  </a>
+                  <button
+                    id="newInquiryBtn"
+                    type="button"
+                    class="px-5 py-2.5 rounded-full border border-charcoal-300 text-xs font-semibold text-charcoal-900 hover:bg-charcoal-100 transition-colors"
+                  >
+                    New Inquiry
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -712,7 +883,7 @@
             </div>
           </div>
           <p class="mt-4 text-sm text-charcoal-400 max-w-sm leading-relaxed">
-            Independent overland travel studio crafting slow, small-group road expeditions across India’s quietest frontiers.
+            An integrated two-way travel platform redefining multi-day tourism in Bihar while offering trusted domestic and international journeys.
           </p>
           <div class="mt-5 space-y-1.5 text-xs text-charcoal-300">
             <p class="font-medium text-white">Purushottam Bihari Sharma</p>
@@ -731,11 +902,11 @@
         <div class="md:col-span-3">
           <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-400">Navigate</p>
           <ul class="mt-4 space-y-2.5 text-sm text-charcoal-300">
-            <li><a href="#expeditions" class="hover:text-white transition-colors">Expeditions</a></li>
-            <li><a href="#philosophy" class="hover:text-white transition-colors">Philosophy</a></li>
-            <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
-            <li><a href="#journal" class="hover:text-white transition-colors">Field Notes</a></li>
-            <li><a href="#plan" class="hover:text-white transition-colors">Custom Route</a></li>
+            <li><a href="#expeditions" class="hover:text-white transition-colors">Circuits &amp; Tours</a></li>
+            <li><a href="#builder" class="hover:text-white transition-colors">Trip Builder</a></li>
+            <li><a href="#model" class="hover:text-white transition-colors">Two-Way Model</a></li>
+            <li><a href="#segments" class="hover:text-white transition-colors">Who We Serve</a></li>
+            <li><a href="#plan" class="hover:text-white transition-colors">Contact</a></li>
           </ul>
         </div>
 
@@ -743,7 +914,7 @@
         <div class="md:col-span-4">
           <p class="text-xs font-semibold uppercase tracking-editorial text-charcoal-400">Route Dispatches</p>
           <p class="mt-4 text-sm text-charcoal-400 leading-relaxed">
-            One quiet email a month with newly scouted passes, departure dates, and open convoy seats.
+            Receive seasonal Bihar circuit dates, festival departures, and transparent outbound offers.
           </p>
           <form id="newsletterForm" class="mt-4 flex gap-2">
             <input
@@ -764,10 +935,8 @@
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-charcoal-500">
-        <p>&copy; 2026 Undiscovered Roads. Built for the open road.</p>
-        <div class="flex items-center gap-6">
-          <a href="#top" class="hover:text-white transition-colors">Back to top ↑</a>
-        </div>
+        <p>&copy; 2026 Undiscovered Roads · Explore the Unexplored</p>
+        <a href="#top" class="hover:text-white transition-colors">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -781,14 +950,14 @@
         <button
           id="closeModalBtn"
           type="button"
-          aria-label="Close expedition details"
-          class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-charcoal-900/80 text-white hover:bg-charcoal-900 flex items-center justify-center transition-colors"
+          aria-label="Close itinerary details"
+          class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-charcoal-900/85 text-white hover:bg-charcoal-900 flex items-center justify-center transition-colors"
         >
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
 
         <div id="modalBody">
-          <!-- Populated dynamically by JS -->
+          <!-- Populated dynamically -->
         </div>
       </div>
     </div>
@@ -801,8 +970,8 @@
     <div class="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-charcoal-200">
       <div class="p-6 border-b border-charcoal-200 flex items-center justify-between">
         <div>
-          <h3 class="text-lg font-semibold text-charcoal-900">Saved Routes</h3>
-          <p class="text-xs text-charcoal-500 mt-0.5">Compare your shortlisted expeditions</p>
+          <h3 class="text-lg font-semibold text-charcoal-900">Saved Journeys</h3>
+          <p class="text-xs text-charcoal-500 mt-0.5">Compare your shortlisted circuits &amp; tours</p>
         </div>
         <button id="closeShortlistBtn" type="button" aria-label="Close saved routes" class="w-9 h-9 rounded-full hover:bg-charcoal-100 flex items-center justify-center text-charcoal-700">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -826,20 +995,20 @@
   </div>
 
   <!-- =====================================================================
-       MOBILE STICKY QUICK-ACTION BAR (THUMB-FRIENDLY)
+       MOBILE STICKY QUICK-ACTION BAR
        ===================================================================== -->
   <nav aria-label="Mobile quick actions" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-charcoal-900/95 backdrop-blur-md border-t border-white/15 px-3 py-2.5 flex items-center justify-between gap-2 text-white">
     <a href="#expeditions" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-xs font-medium text-white active:bg-white/20">
       <i data-lucide="compass" class="w-4 h-4"></i>
-      Routes
+      Circuits
     </a>
-    <a href="tel:+917903143364" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-xs font-medium text-white active:bg-white/20">
-      <i data-lucide="phone" class="w-4 h-4"></i>
-      Call Desk
+    <a href="https://wa.me/917903143364" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/10 text-xs font-medium text-white active:bg-white/20">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      WhatsApp
     </a>
-    <a href="#plan" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white text-charcoal-900 text-xs font-semibold active:bg-charcoal-200">
-      <i data-lucide="send" class="w-3.5 h-3.5"></i>
-      Plan Trip
+    <a href="#builder" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white text-charcoal-900 text-xs font-semibold active:bg-charcoal-200">
+      <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+      Trip Builder
     </a>
   </nav>
 
@@ -856,165 +1025,224 @@
        ===================================================================== -->
   <script>
     (function () {
+      const HERO_CONTENT = {
+        inbound: {
+          headline: 'Explore Bihar beyond the one-day stop.',
+          subcopy: 'Multi-day heritage, spiritual, wildlife, and craft circuits across Bihar—built with verified homestays, local storytellers, and 100% transparent pricing.',
+          ctaText: 'Explore Bihar Circuits',
+          image: './assets/nalanda.jpg',
+        },
+        outbound: {
+          headline: 'Trusted departures from Bihar to the world.',
+          subcopy: 'Zero hidden fees and full assistance for Darjeeling, Sikkim, Varanasi, Nepal, Bhutan, Kerala, Himachal, Thailand, Dubai, and Europe.',
+          ctaText: 'Explore Outbound Tours',
+          image: './assets/hero.jpg',
+        }
+      };
+
       const EXPEDITIONS = [
         {
-          id: 'spiti-loop',
-          title: 'Spiti High-Altitude Loop',
-          region: 'Himachal Pradesh',
-          terrain: 'High Altitude',
-          days: 8,
-          distance: '1,180 km',
-          maxAltitude: '4,590 m',
-          difficulty: 'Moderate–Challenging',
-          price: 38500,
-          nextDates: ['14 Jun 2027', '12 Jul 2027', '09 Aug 2027'],
-          image: './assets/spiti.jpg',
-          tagline: 'Carved cliff roads, centuries-old mud monasteries, and starlit nights above 4,000 meters.',
-          inclusions: ['4x4 Expedition Vehicle & Fuel', 'Boutique Stone Homestays', 'Local Route Captain & Oxygen Kit', 'All Inner-Line Permits & Breakfasts'],
+          id: 'buddhist-jain',
+          direction: 'Inbound',
+          category: 'Buddhist & Jain',
+          title: 'Buddhist & Jain Circuit',
+          region: 'Bodh Gaya · Rajgir · Nalanda · Vaishali · Pawapuri',
+          days: 4,
+          pace: '3–5 Nights',
+          price: 16500,
+          nextDates: ['12 Jan 2027', '02 Feb 2027', '15 Mar 2027'],
+          image: './assets/nalanda.jpg',
+          tagline: 'Meditation retreats, ancient Nalanda Mahavihara ruins, and international monasteries without the 1-day rush.',
+          inclusions: ['AC Transport & Verified Stays', 'Multilingual Heritage Guide', 'Litti Chokha & Local Culinary Walk', '24/7 On-Ground Support'],
           itinerary: [
-            'Day 1–2: Shimla to Kalpa via Kinnaur apple orchards & Sutlej gorge',
-            'Day 3–4: Nako Lake, Tabo Monastery & Dhankar cliffside village',
-            'Day 5–6: Kaza base — Key Monastery, Langza fossil trails & Hikkim',
-            'Day 7–8: Kunzum Pass crossing, Chandratal dusk camp & exit via Atal Tunnel'
+            'Day 1: Bodh Gaya Mahabodhi Temple & international monastery walk',
+            'Day 2: Rajgir Vishwa Shanti Stupa, Venu Vana & meditation session',
+            'Day 3: Ancient Nalanda University ruins & Pawapuri Jal Mandir',
+            'Day 4: Vaishali Ashokan Pillar & Relic Stupa departure'
           ]
         },
         {
-          id: 'meghalaya-mist',
-          title: 'Meghalaya Cloud & Waterfall Trail',
-          region: 'East Khasi & Jaintia Hills',
-          terrain: 'Rainforest',
-          days: 6,
-          distance: '640 km',
-          maxAltitude: '1,960 m',
-          difficulty: 'Easy–Moderate',
-          price: 29000,
-          nextDates: ['18 Oct 2027', '08 Nov 2027', '22 Nov 2027'],
-          image: './assets/meghalaya.jpg',
-          tagline: 'Rain-washed ridge roads, living root bridges, and canyon waterfalls hidden behind drifting fog.',
-          inclusions: ['Dedicated SUV Convoy', 'Forest Eco-Cabins & Homestays', 'Khasi Community Trail Guides', 'Daily Breakfast & 2 Village Dinners'],
-          itinerary: [
-            'Day 1–2: Guwahati to Mawphlang sacred forest & misty Laitlum Canyons',
-            'Day 3–4: Nongriat double-decker root bridge & Wei Sawdong falls',
-            'Day 5: Glass-clear Umngot River camp in Shnongpdeng',
-            'Day 6: Krang Suri turquoise falls & return drive to Guwahati'
-          ]
-        },
-        {
-          id: 'kutch-twilight',
-          title: 'Rann of Kutch Twilight Overland',
-          region: 'Gujarat Frontier',
-          terrain: 'Desert & Salt',
-          days: 5,
-          distance: '720 km',
-          maxAltitude: '460 m',
-          difficulty: 'Easy',
-          price: 24500,
-          nextDates: ['15 Jan 2027', '05 Feb 2027', '19 Feb 2027'],
-          image: './assets/kutch.jpg',
-          tagline: 'Endless white salt corridors, Dholavira ruins, and silent twilight drives to the edge of the horizon.',
-          inclusions: ['4x4 Overland Transport', 'Design-Led Bhunga Mud Stays', 'Artisan Village Studio Visits', 'Stargazing Session & Permits'],
-          itinerary: [
-            'Day 1: Bhuj heritage walk & sunset at Chhari-Dhand wetlands',
-            'Day 2–3: Road to Heaven causeway across the White Rann to Dholavira',
-            'Day 4: Ajrakhpur block-print ateliers & Rogan craft village',
-            'Day 5: Quiet morning on Mandvi coast & return to Bhuj'
-          ]
-        },
-        {
-          id: 'zanskar-frontier',
-          title: 'Zanskar Valley Frontier Drive',
-          region: 'Ladakh & Zanskar',
-          terrain: 'High Altitude',
-          days: 9,
-          distance: '1,340 km',
-          maxAltitude: '5,090 m',
-          difficulty: 'Challenging',
-          price: 46000,
-          nextDates: ['20 Jul 2027', '17 Aug 2027', '07 Sep 2027'],
+          id: 'ramayana-sufi',
+          direction: 'Inbound',
+          category: 'Spiritual & Sufi',
+          title: 'Ramayana, Sikh & Sufi Trail',
+          region: 'Patna · Maner Sharif · Sitamarhi · Buxar',
+          days: 4,
+          pace: '3–4 Nights',
+          price: 14800,
+          nextDates: ['19 Jan 2027', '09 Feb 2027', '23 Mar 2027'],
           image: './assets/hero.jpg',
-          tagline: 'Cross Shinku La into one of the Himalayas’ last truly uncrowded glacial valleys.',
-          inclusions: ['High-Clearance 4x4 Convoy', 'Mountain Lodges & Homestays', 'Satellite Comms & Backup Mechanic', 'All Permits & Meals on Remote Days'],
+          tagline: 'Takht Sri Harmandir Sahib, Maner Sharif’s Sufi heritage, langar visits, and traditional regional cuisine.',
+          inclusions: ['Intercity Private Vehicle', 'Certified Cultural Storyteller', 'Sufi Music & Heritage Walk', 'Transparent All-Inclusive Fare'],
           itinerary: [
-            'Day 1–2: Manali to Jispa & Shinku La pass descent toward Gonbo Rangjon',
-            'Day 3–5: Padum valley, Phugtal cliff monastery hike & Karsha dusk views',
-            'Day 6–7: Drang-Drung glacier overlook & Pensi La crossing to Suru Valley',
-            'Day 8–9: Kargil to Leh via Lamayuru moonland'
+            'Day 1: Patna — Takht Sri Harmandir Sahib, langar & Ganga ghat',
+            'Day 2: Maner Sharif Sufi dargah & traditional culinary trail',
+            'Day 3: Sitamarhi Janaki Sthan & Mithila cultural stop',
+            'Day 4: Buxar heritage circuit & evening return'
           ]
         },
         {
-          id: 'cherrapunji-dawki',
-          title: 'Cherrapunji to Dawki Mist Drive',
-          region: 'Meghalaya Escarpment',
-          terrain: 'Rainforest',
+          id: 'eco-wildlife',
+          direction: 'Inbound',
+          category: 'Eco & Wildlife',
+          title: 'Eco & Wildlife Circuit',
+          region: 'Valmiki Tiger Reserve · Kakolat · Kaimur · Telhar Kund',
           days: 5,
-          distance: '480 km',
-          maxAltitude: '1,480 m',
-          difficulty: 'Easy',
-          price: 25500,
-          nextDates: ['10 Sep 2027', '02 Oct 2027', '14 Nov 2027'],
-          image: './assets/meghalaya.jpg',
-          tagline: 'A slow five-day escape tracing cliffside waterfalls, limestone caves, and emerald river bends.',
-          inclusions: ['Private Convoy Vehicle', 'Boutique Valley Cottages', 'Local Storyteller Guide', 'Kayaking & Cave Exploration Gear'],
+          pace: '4–5 Nights',
+          price: 19500,
+          nextDates: ['25 Jan 2027', '16 Feb 2027', '10 Apr 2027'],
+          image: './assets/kaimur.jpg',
+          tagline: 'Jungle safaris, forest nature treks, bird watching, waterfalls, and eco-stay camping across Bihar’s wild frontiers.',
+          inclusions: ['Safari Permits & 4x4 Transfers', 'Eco-Stays & Forest Camps', 'Naturalist & Birding Guide', 'All Breakfasts & Camp Meals'],
           itinerary: [
-            'Day 1: Shillong ridge coffee stop & drive into Sohra plateau',
-            'Day 2–3: Nohkalikai overlooks, Arwah limestone caves & secret pools',
-            'Day 4: Mawlynnong quiet lanes & dawn boat drift at Dawki',
-            'Day 5: Leisurely backroad return to Guwahati'
+            'Day 1–2: Valmiki Tiger Reserve jungle safari & Gandak river trail',
+            'Day 3: Kaimur Hills ridge drive & Telhar Kund overlook',
+            'Day 4: Kakolat Waterfalls nature trek & forest eco-camp',
+            'Day 5: Bird watching morning & return to Patna'
           ]
         },
         {
-          id: 'little-rann-coast',
-          title: 'Little Rann & Mandvi Coastline',
-          region: 'Saurashtra & Kutch',
-          terrain: 'Desert & Salt',
-          days: 6,
-          distance: '890 km',
-          maxAltitude: '180 m',
-          difficulty: 'Easy–Moderate',
-          price: 27500,
-          nextDates: ['22 Jan 2027', '12 Feb 2027', '05 Mar 2027'],
-          image: './assets/kutch.jpg',
-          tagline: 'From cracked desert flats and salt-pan harvesters to empty Arabian Sea dunes.',
-          inclusions: ['Overland 4x4 & Route Captain', 'Eco-Camps & Coastal Heritage Stay', 'Wildlife Sanctuary Safari Permit', 'Breakfasts & Desert Bonfire Dinner'],
+          id: 'craft-village',
+          direction: 'Inbound',
+          category: 'Craft & Village',
+          title: 'Craft, Handloom & Village Circuit',
+          region: 'Madhubani · Bhagalpur · Sitab Diara · Rohtas',
+          days: 4,
+          pace: '3–4 Nights',
+          price: 15500,
+          nextDates: ['05 Feb 2027', '26 Feb 2027', '19 Mar 2027'],
+          image: './assets/craft.jpg',
+          tagline: 'Hands-on Madhubani painting workshops, Bhagalpuri silk weaving looms, lac bangle making, and village homestays.',
+          inclusions: ['Verified Artisan Homestays', 'Madhubani & Silk Loom Workshops', 'Direct GI-Craft Access', 'Folk Music Evening & Village Meals'],
           itinerary: [
-            'Day 1–2: Ahmedabad to Little Rann of Kutch open-jeep desert tracks',
-            'Day 3: Salt-pan communities & sunset over unbroken clay horizons',
-            'Day 4–5: Drive west to Lakhpat ghost fort & untouched Mandvi beaches',
-            'Day 6: Morning ship-building yard visit & departure from Bhuj'
+            'Day 1: Bhagalpur Tussar silk weaving ateliers & artisan lunch',
+            'Day 2: Madhubani painting workshop & Makhana pond visit',
+            'Day 3: Sitab Diara village immersion & folk music evening',
+            'Day 4: Rohtas heritage fort stop & return'
+          ]
+        },
+        {
+          id: 'darjeeling-sikkim',
+          direction: 'Outbound',
+          category: 'Regional & Global',
+          title: 'Darjeeling & Sikkim Mist Escape',
+          region: 'Departing from Patna · Darjeeling · Gangtok · Lachung',
+          days: 6,
+          pace: '5 Nights',
+          price: 24500,
+          nextDates: ['10 Mar 2027', '07 Apr 2027', '12 May 2027'],
+          image: './assets/meghalaya.jpg',
+          tagline: 'Tea estates, Himalayan passes, and verified boutique stays—built with zero hidden charges for Bihar travelers.',
+          inclusions: ['Patna Departure Assistance', 'Verified Mountain Hotels', 'All Inner-Line Sikkim Permits', '24/7 Trip Desk Support'],
+          itinerary: [
+            'Day 1: Patna to NJP/Bagdogra & drive to Darjeeling tea hills',
+            'Day 2: Tiger Hill sunrise, Batasia Loop & heritage town walk',
+            'Day 3–4: Gangtok monasteries & Tsomgo Lake high-altitude drive',
+            'Day 5–6: Lachung valley views & return transfer'
+          ]
+        },
+        {
+          id: 'nepal-bhutan',
+          direction: 'Outbound',
+          category: 'Regional & Global',
+          title: 'Nepal & Bhutan Cultural Overland',
+          region: 'Kathmandu · Pokhara · Paro · Thimphu',
+          days: 7,
+          pace: '6 Nights',
+          price: 36000,
+          nextDates: ['18 Feb 2027', '20 Mar 2027', '16 Apr 2027'],
+          image: './assets/spiti.jpg',
+          tagline: 'Seamless cross-border itineraries from Bihar with complete documentation, verified hotels, and local captains.',
+          inclusions: ['Border & Permit Documentation', 'Verified 3★/4★ Stays', 'Private Sightseeing Transfers', '24/7 On-Trip Concierge'],
+          itinerary: [
+            'Day 1–2: Kathmandu heritage squares & Swayambhunath',
+            'Day 3: Pokhara lakeside & Annapurna sunrise viewpoint',
+            'Day 4–5: Thimphu & Paro valley monasteries in Bhutan',
+            'Day 6–7: Tiger’s Nest trail & return departure'
+          ]
+        },
+        {
+          id: 'varanasi-kolkata',
+          direction: 'Outbound',
+          category: 'Regional & Global',
+          title: 'Varanasi & Kolkata Heritage East',
+          region: 'Patna Departure · Varanasi · Sarnath · Kolkata',
+          days: 4,
+          pace: '3 Nights',
+          price: 13900,
+          nextDates: ['22 Jan 2027', '13 Feb 2027', '06 Mar 2027'],
+          image: './assets/kutch.jpg',
+          tagline: 'Reliable short regional getaways for families and groups with transparent inclusions and curated stays.',
+          inclusions: ['Intercity Travel & Transfers', 'Verified Boutique Hotels', 'Guided Ghat & Heritage Walks', 'Transparent Fixed Pricing'],
+          itinerary: [
+            'Day 1: Patna to Varanasi — evening Ganga Aarti & ghat boat',
+            'Day 2: Dawn river walk, Kashi alleys & Sarnath stupas',
+            'Day 3: Kolkata colonial heritage & culinary walk',
+            'Day 4: Victoria Memorial, riverfront & return'
+          ]
+        },
+        {
+          id: 'global-escapes',
+          direction: 'Outbound',
+          category: 'Regional & Global',
+          title: 'Kerala, Himachal, Dubai & Thailand',
+          region: 'Domestic & International Packages from Bihar',
+          days: 7,
+          pace: '6–7 Nights',
+          price: 42000,
+          nextDates: ['01 Feb 2027', '01 Mar 2027', '15 Apr 2027'],
+          image: './assets/hero.jpg',
+          tagline: 'Hassle-free family, honeymoon, and group holidays—complete with visa documentation, flights, and verified stays.',
+          inclusions: ['Visa & Flight Documentation', 'Verified Resort & Hotel Stays', 'Transparent Day-by-Day Costing', '24/7 WhatsApp & Phone Support'],
+          itinerary: [
+            'Day 1: Seamless departure from Patna / Delhi / Kolkata hub',
+            'Day 2–3: Curated sightseeing with verified local partners',
+            'Day 4–5: Leisure, local cuisine & signature experiences',
+            'Day 6–7: Shopping, airport transfers & return home'
           ]
         }
       ];
 
-      const DISPATCHES = [
+      const SEGMENTS = [
         {
-          quote: 'We pulled over near Gonbo Rangjon at 6 AM with zero cell service, fresh ginger tea from the tailgate, and not another car for thirty kilometers. That single hour was worth the entire year.',
-          author: 'Rohan Malhotra',
-          role: 'Architect · Mumbai',
-          route: 'Zanskar Valley Frontier Drive',
-          date: 'August 2026'
+          title: 'Spiritual & Cultural Tourists',
+          subtitle: 'Pilgrims & cultural enthusiasts from SE Asia (Japan, Sri Lanka, Thailand) and domestic states.',
+          needs: ['Premium verified stays near heritage circuits', 'Multilingual guides & serene pace', 'Seamless intercity transport across Bodh Gaya, Rajgir & Nalanda'],
+          recommended: 'Buddhist & Jain Circuit (4 Days)'
         },
         {
-          quote: 'No megaphones, no rushed schedules, no generic buffets. Just seven strangers who became fast friends, an incredible Khasi route captain, and roads wrapped in mist.',
-          author: 'Meera Nair',
-          role: 'Documentary Photographer · Bengaluru',
-          route: 'Meghalaya Cloud & Waterfall Trail',
-          date: 'October 2026'
+          title: 'Bihar Diaspora & NRIs',
+          subtitle: 'Non-resident Biharis returning to reconnect with family roots, language, and regional heritage.',
+          needs: ['Curated village immersions (Madhubani, Sitab Diara)', 'Safe, reliable logistics & concierge care', 'Personalized multi-generational itineraries'],
+          recommended: 'Craft, Handloom & Village Circuit (4 Days)'
         },
         {
-          quote: 'Driving the Road to Heaven at blue hour while the salt flats glowed white against a charcoal sky felt like leaving the planet. Everything was handled with quiet precision.',
-          author: 'Kabir Verma',
-          role: 'Product Designer · Delhi NCR',
-          route: 'Rann of Kutch Twilight Overland',
-          date: 'February 2026'
+          title: 'Outbound Families & Youth',
+          subtitle: 'Families, young professionals, and newlyweds from Bihar seeking reliable vacations.',
+          needs: ['100% transparent pricing with zero hidden fees', 'Visa documentation & departure assistance from Bihar', 'Verified hotels across Darjeeling, Sikkim, Kerala, Dubai & Thailand'],
+          recommended: 'Darjeeling & Sikkim Mist Escape (6 Days)'
+        },
+        {
+          title: 'Institutional & Student Groups',
+          subtitle: 'Schools, universities, and corporate teams planning educational tours or off-site retreats.',
+          needs: ['Structured educational heritage & eco circuits', 'Dedicated safety coordinator & group logistics', 'Fixed-retainer, transparent billing'],
+          recommended: 'Eco & Wildlife Circuit (5 Days)'
         }
       ];
 
       // State
-      let activeTerrain = 'all';
-      let activeDuration = 'all';
+      let activeDirection = 'all';
+      let activeCategory = 'all';
+      let activeSort = 'featured';
       let searchQuery = '';
-      let dispatchIndex = 0;
       let savedIds = [];
+
+      // Configurator state
+      let cfgDir = 'inbound';
+      let cfgSeg = 'Spiritual & Cultural';
+      let cfgDays = 5;
+      let cfgGuests = 2;
+      let cfgAddons = [];
 
       try {
         const stored = localStorage.getItem('ur_saved_routes');
@@ -1036,32 +1264,51 @@
       let toastTimer = null;
       function showToast(msg) {
         const toast = document.getElementById('toast');
-        const toastMsg = document.getElementById('toastMessage');
-        toastMsg.textContent = msg;
+        document.getElementById('toastMessage').textContent = msg;
         toast.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.classList.add('hidden');
-        }, 3000);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
       }
 
-      // Render Expeditions
+      // Hero mode switcher
+      function setHeroMode(mode) {
+        const data = HERO_CONTENT[mode];
+        if (!data) return;
+        document.getElementById('heroHeadline').textContent = data.headline;
+        document.getElementById('heroSubcopy').textContent = data.subcopy;
+        document.getElementById('heroPrimaryCta').innerHTML = `${data.ctaText} <i data-lucide="arrow-down-right" class="w-4 h-4"></i>`;
+        document.getElementById('heroBgImage').src = data.image;
+
+        document.querySelectorAll('.hero-mode-btn').forEach((btn) => {
+          const isCurrent = btn.getAttribute('data-hero-mode') === mode;
+          btn.className = isCurrent
+            ? 'hero-mode-btn px-4 py-1.5 rounded-full text-xs font-semibold transition-colors bg-white text-charcoal-900'
+            : 'hero-mode-btn px-4 py-1.5 rounded-full text-xs font-medium transition-colors text-charcoal-300 hover:text-white';
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // Filter & Render Expeditions
       function getFilteredExpeditions() {
-        return EXPEDITIONS.filter((exp) => {
-          const matchesTerrain = activeTerrain === 'all' || exp.terrain === activeTerrain;
-          const matchesDuration =
-            activeDuration === 'all' ||
-            (activeDuration === 'short' && exp.days <= 6) ||
-            (activeDuration === 'long' && exp.days >= 7);
+        const filtered = EXPEDITIONS.filter((exp) => {
+          const matchesDir = activeDirection === 'all' || exp.direction === activeDirection;
+          const matchesCat = activeCategory === 'all' || exp.category === activeCategory;
           const q = searchQuery.trim().toLowerCase();
           const matchesSearch =
             !q ||
             exp.title.toLowerCase().includes(q) ||
             exp.region.toLowerCase().includes(q) ||
-            exp.terrain.toLowerCase().includes(q) ||
+            exp.category.toLowerCase().includes(q) ||
             exp.tagline.toLowerCase().includes(q);
-          return matchesTerrain && matchesDuration && matchesSearch;
+          return matchesDir && matchesCat && matchesSearch;
         });
+
+        if (activeSort === 'days-asc') {
+          filtered.sort((a, b) => a.days - b.days);
+        } else if (activeSort === 'price-asc') {
+          filtered.sort((a, b) => a.price - b.price);
+        }
+        return filtered;
       }
 
       function renderExpeditions() {
@@ -1071,9 +1318,9 @@
         const resetBtn = document.getElementById('resetFiltersBtn');
 
         const list = getFilteredExpeditions();
-        const isFiltered = activeTerrain !== 'all' || activeDuration !== 'all' || searchQuery.trim() !== '';
+        const isFiltered = activeDirection !== 'all' || activeCategory !== 'all' || searchQuery.trim() !== '';
 
-        countEl.textContent = `Showing ${list.length} ${list.length === 1 ? 'expedition' : 'expeditions'}`;
+        countEl.textContent = `Showing ${list.length} ${list.length === 1 ? 'journey' : 'journeys'}`;
         resetBtn.classList.toggle('hidden', !isFiltered);
 
         if (list.length === 0) {
@@ -1091,10 +1338,10 @@
                 <div class="relative aspect-[4/3] overflow-hidden bg-charcoal-900">
                   <img src="${exp.image}" alt="${exp.title}" class="w-full h-full object-cover" loading="lazy" />
                   <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span class="px-2.5 py-1 rounded-full bg-charcoal-900/80 backdrop-blur-sm text-white text-[11px] font-medium">
-                      ${exp.terrain}
+                    <span class="px-2.5 py-1 rounded-full ${exp.direction === 'Inbound' ? 'bg-charcoal-900/90 text-white' : 'bg-white/95 text-charcoal-900'} backdrop-blur-sm text-[11px] font-semibold">
+                      ${exp.direction}
                     </span>
-                    <span class="px-2.5 py-1 rounded-full bg-white/90 text-charcoal-900 text-[11px] font-semibold">
+                    <span class="px-2.5 py-1 rounded-full bg-charcoal-900/75 text-white text-[11px] font-medium">
                       ${exp.days} Days
                     </span>
                   </div>
@@ -1111,16 +1358,13 @@
                 </div>
 
                 <div class="p-6 flex-1 flex flex-col">
-                  <div class="flex items-center justify-between text-[11px] uppercase tracking-editorial text-charcoal-500">
-                    <span>${exp.region}</span>
-                    <span>${exp.distance}</span>
-                  </div>
+                  <p class="text-[11px] uppercase tracking-editorial text-charcoal-500 truncate">${exp.region}</p>
                   <h3 class="mt-2 text-lg font-semibold text-charcoal-900 tracking-tight">${exp.title}</h3>
                   <p class="mt-2 text-sm text-charcoal-500 leading-relaxed flex-1">${exp.tagline}</p>
 
                   <div class="mt-5 pt-4 border-t border-charcoal-100 flex items-center justify-between">
                     <div>
-                      <span class="block text-[11px] text-charcoal-400">From</span>
+                      <span class="block text-[11px] text-charcoal-400">Starting from</span>
                       <span class="text-base font-semibold text-charcoal-900">${formatINR(exp.price)}</span>
                       <span class="text-xs text-charcoal-400">/ person</span>
                     </div>
@@ -1129,7 +1373,7 @@
                       data-open-id="${exp.id}"
                       class="open-modal-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-charcoal-900 text-white text-xs font-semibold hover:bg-charcoal-700 transition-colors"
                     >
-                      View Itinerary
+                      Itinerary
                       <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -1142,7 +1386,84 @@
         if (window.lucide) lucide.createIcons();
       }
 
-      // Render Shortlist
+      // Trip Builder Live Calculation
+      function renderConfigurator() {
+        const isInbound = cfgDir === 'inbound';
+        const basePerDay = isInbound ? 3400 : 5200;
+        const addonPerPerson = cfgAddons.reduce((sum, a) => sum + a.cost, 0);
+        const perPerson = basePerDay * cfgDays + addonPerPerson;
+        const total = perPerson * cfgGuests;
+
+        const titleMap = {
+          inbound: {
+            'Spiritual & Cultural': 'Bihar Spiritual & Heritage Circuit',
+            'Bihar Diaspora / NRI': 'Roots & Village Heritage Immersion',
+            'Family & Youth': 'Bihar Eco, Falls & Craft Escape',
+            'Institutional & Group': 'Bihar Educational & Field Circuit',
+          },
+          outbound: {
+            'Spiritual & Cultural': 'Varanasi, Nepal & Bhutan Heritage Trail',
+            'Bihar Diaspora / NRI': 'Custom Pan-India & Global Reunion Tour',
+            'Family & Youth': 'Darjeeling, Sikkim & Global Holiday',
+            'Institutional & Group': 'Corporate / Campus Outbound Retreat',
+          }
+        };
+
+        const stopsMap = {
+          inbound: 'Bodh Gaya · Rajgir · Nalanda · Madhubani · Kaimur',
+          outbound: 'Patna Departure · Darjeeling · Sikkim · Nepal · Bhutan',
+        };
+
+        document.getElementById('cfgDaysLabel').textContent = `${cfgDays - 1} Nights / ${cfgDays} Days`;
+        document.getElementById('cfgGuestsLabel').textContent = `${cfgGuests} ${cfgGuests === 1 ? 'Traveler' : 'Travelers'}`;
+        document.getElementById('cfgSummaryTitle').textContent = titleMap[cfgDir][cfgSeg] || 'Custom Undiscovered Roads Trip';
+        document.getElementById('cfgBadge').textContent = isInbound ? 'Inbound · Bihar' : 'Outbound';
+        document.getElementById('cfgStops').textContent = stopsMap[cfgDir];
+        document.getElementById('cfgMeta').textContent = `${cfgDays} Days · ${cfgGuests} ${cfgGuests === 1 ? 'Traveler' : 'Travelers'} · ${cfgSeg}`;
+        document.getElementById('cfgAddonList').textContent = cfgAddons.length > 0 ? cfgAddons.map((a) => a.name).join(', ') : 'None selected';
+        document.getElementById('cfgTotalPrice').textContent = formatINR(total);
+        document.getElementById('cfgPerPerson').textContent = `Approx. ${formatINR(perPerson)} / traveler · 100% transparent pricing`;
+
+        const waMsg = `Hi Undiscovered Roads! I configured a ${cfgDays}-day ${isInbound ? 'Inbound Bihar' : 'Outbound'} trip for ${cfgGuests} traveler(s) (${cfgSeg}).${cfgAddons.length ? ' Add-ons: ' + cfgAddons.map((a) => a.name).join(', ') + '.' : ''} Estimated budget: ${formatINR(total)}.`;
+        document.getElementById('cfgWhatsappLink').href = `https://wa.me/917903143364?text=${encodeURIComponent(waMsg)}`;
+      }
+
+      // Render Customer Segment Card
+      function renderSegment(idx) {
+        const s = SEGMENTS[idx];
+        const card = document.getElementById('segmentDetailCard');
+        card.innerHTML = `
+          <div>
+            <span class="text-[11px] uppercase tracking-editorial text-charcoal-400">Customer Segment 0${idx + 1}</span>
+            <h3 class="mt-2 text-2xl sm:text-3xl font-semibold text-white tracking-tight">${s.title}</h3>
+            <p class="mt-3 text-sm sm:text-base text-charcoal-300 leading-relaxed">${s.subtitle}</p>
+            <ul class="mt-6 space-y-3 text-sm text-charcoal-200">
+              ${s.needs
+                .map(
+                  (n) => `
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-white mt-0.5 shrink-0"></i>
+                  <span>${n}</span>
+                </li>
+              `
+                )
+                .join('')}
+            </ul>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="block text-[10px] uppercase tracking-editorial text-charcoal-400">Top Match</span>
+              <span class="text-sm font-semibold text-white">${s.recommended}</span>
+            </div>
+            <a href="#plan" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white text-charcoal-900 text-xs font-semibold hover:bg-charcoal-200 transition-colors self-start sm:self-auto">
+              Plan for This Group →
+            </a>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // Shortlist UI
       function updateShortlistUI() {
         const countEl = document.getElementById('shortlistCount');
         const container = document.getElementById('shortlistItems');
@@ -1156,14 +1477,11 @@
             <div class="text-center py-12">
               <i data-lucide="bookmark" class="w-8 h-8 text-charcoal-300 mx-auto"></i>
               <p class="mt-3 text-sm font-medium text-charcoal-900">No routes saved yet</p>
-              <p class="mt-1 text-xs text-charcoal-500">Tap the bookmark icon on any expedition to build your shortlist.</p>
+              <p class="mt-1 text-xs text-charcoal-500">Tap the bookmark icon on any circuit or tour to build your shortlist.</p>
             </div>
           `;
         } else {
-          const items = savedIds
-            .map((id) => EXPEDITIONS.find((e) => e.id === id))
-            .filter(Boolean);
-
+          const items = savedIds.map((id) => EXPEDITIONS.find((e) => e.id === id)).filter(Boolean);
           container.innerHTML = items
             .map(
               (exp) => `
@@ -1171,7 +1489,7 @@
                 <img src="${exp.image}" alt="${exp.title}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
                 <div class="flex-1 min-w-0">
                   <p class="text-sm font-semibold text-charcoal-900 truncate">${exp.title}</p>
-                  <p class="text-xs text-charcoal-500">${exp.days} Days · ${formatINR(exp.price)}</p>
+                  <p class="text-xs text-charcoal-500">${exp.direction} · ${exp.days} Days · ${formatINR(exp.price)}</p>
                 </div>
                 <button
                   type="button"
@@ -1218,35 +1536,29 @@
         body.innerHTML = `
           <div class="relative h-56 sm:h-72 bg-charcoal-900">
             <img src="${exp.image}" alt="${exp.title}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-charcoal-950/20 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-charcoal-950/25 to-transparent"></div>
             <div class="absolute bottom-5 left-6 right-6 text-white">
-              <p class="text-[11px] uppercase tracking-editorial text-charcoal-300">${exp.region} · ${exp.terrain}</p>
+              <p class="text-[11px] uppercase tracking-editorial text-charcoal-300">${exp.direction} · ${exp.category}</p>
               <h3 id="modalTitle" class="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight">${exp.title}</h3>
             </div>
           </div>
 
           <div class="p-6 sm:p-8 space-y-6">
-            <!-- Quick Specs -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div class="p-3 rounded-xl bg-charcoal-50 border border-charcoal-200">
                 <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Duration</span>
-                <span class="text-sm font-semibold text-charcoal-900">${exp.days} Days</span>
+                <span class="text-sm font-semibold text-charcoal-900">${exp.days} Days (${exp.pace})</span>
               </div>
               <div class="p-3 rounded-xl bg-charcoal-50 border border-charcoal-200">
-                <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Road Distance</span>
-                <span class="text-sm font-semibold text-charcoal-900">${exp.distance}</span>
+                <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Starting Fare</span>
+                <span class="text-sm font-semibold text-charcoal-900">${formatINR(exp.price)} / person</span>
               </div>
-              <div class="p-3 rounded-xl bg-charcoal-50 border border-charcoal-200">
-                <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Max Elevation</span>
-                <span class="text-sm font-semibold text-charcoal-900">${exp.maxAltitude}</span>
-              </div>
-              <div class="p-3 rounded-xl bg-charcoal-50 border border-charcoal-200">
-                <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Pace</span>
-                <span class="text-sm font-semibold text-charcoal-900">${exp.difficulty}</span>
+              <div class="col-span-2 sm:col-span-1 p-3 rounded-xl bg-charcoal-50 border border-charcoal-200">
+                <span class="block text-[10px] uppercase tracking-wider text-charcoal-500">Pricing Policy</span>
+                <span class="text-sm font-semibold text-charcoal-900">Zero Hidden Fees</span>
               </div>
             </div>
 
-            <!-- Itinerary & Inclusions -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
               <div class="md:col-span-7">
                 <h4 class="text-xs font-semibold uppercase tracking-editorial text-charcoal-500 mb-3">Route Outline</h4>
@@ -1281,12 +1593,11 @@
               </div>
             </div>
 
-            <!-- Interactive Cost & Departure Selector -->
             <div class="p-5 rounded-2xl bg-charcoal-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div class="space-y-3">
                 <div>
-                  <span class="block text-[10px] uppercase tracking-editorial text-charcoal-400 mb-1.5">Next Departures</span>
-                  <div class="flex flex-wrap gap-1.5" id="modalDates">
+                  <span class="block text-[10px] uppercase tracking-editorial text-charcoal-400 mb-1.5">Upcoming Windows</span>
+                  <div class="flex flex-wrap gap-1.5">
                     ${exp.nextDates
                       .map(
                         (d, i) => `
@@ -1304,25 +1615,36 @@
                 <div class="flex items-center gap-3">
                   <span class="text-xs text-charcoal-300">Travelers:</span>
                   <div class="inline-flex items-center rounded-full border border-white/20 bg-charcoal-800">
-                    <button type="button" id="decTravelers" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-white/10 rounded-l-full">−</button>
+                    <button type="button" id="decTravelers" class="w-8 h-8 flex items-center justify-center text-sm hover:bg-white/10 rounded-l-full">−</button>
                     <span id="modalTravelerCount" class="px-3 text-xs font-semibold">${travelers}</span>
-                    <button type="button" id="incTravelers" class="w-7 h-7 flex items-center justify-center text-sm hover:bg-white/10 rounded-r-full">+</button>
+                    <button type="button" id="incTravelers" class="w-8 h-8 flex items-center justify-center text-sm hover:bg-white/10 rounded-r-full">+</button>
                   </div>
                 </div>
               </div>
 
-              <div class="sm:text-right flex sm:flex-col items-center sm:items-end justify-between gap-2">
+              <div class="sm:text-right flex flex-col sm:items-end gap-2">
                 <div>
                   <span class="block text-[10px] uppercase tracking-editorial text-charcoal-400">Estimated Total</span>
                   <span id="modalTotalCost" class="text-2xl font-semibold tracking-tight">${formatINR(exp.price * travelers)}</span>
                 </div>
-                <button
-                  type="button"
-                  id="modalReserveBtn"
-                  class="px-5 py-2.5 rounded-full bg-white text-charcoal-900 text-xs font-semibold hover:bg-charcoal-200 transition-colors"
-                >
-                  Reserve / Inquire →
-                </button>
+                <div class="flex flex-wrap gap-2">
+                  <a
+                    id="modalWhatsappBtn"
+                    href="https://wa.me/917903143364?text=${encodeURIComponent(`Hi Undiscovered Roads! Interested in ${exp.title} (${selectedDate}) for ${travelers} traveler(s).`)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-4 py-2.5 rounded-full border border-white/25 text-white text-xs font-semibold hover:bg-white/10 transition-colors"
+                  >
+                    WhatsApp
+                  </a>
+                  <button
+                    type="button"
+                    id="modalReserveBtn"
+                    class="px-5 py-2.5 rounded-full bg-white text-charcoal-900 text-xs font-semibold hover:bg-charcoal-200 transition-colors"
+                  >
+                    Request Dossier →
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1332,47 +1654,44 @@
         document.body.style.overflow = 'hidden';
         if (window.lucide) lucide.createIcons();
 
-        // Attach modal interactive listeners
+        function syncModalPricing() {
+          document.getElementById('modalTravelerCount').textContent = String(travelers);
+          document.getElementById('modalTotalCost').textContent = formatINR(exp.price * travelers);
+          document.getElementById('modalWhatsappBtn').href = `https://wa.me/917903143364?text=${encodeURIComponent(`Hi Undiscovered Roads! Interested in ${exp.title} (${selectedDate}) for ${travelers} traveler(s).`)}`;
+        }
+
         body.querySelectorAll('.modal-date-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             selectedDate = btn.getAttribute('data-date');
             body.querySelectorAll('.modal-date-btn').forEach((b) => {
-              b.className =
-                'modal-date-btn px-3 py-1 rounded-full text-xs font-medium transition-colors bg-white/10 text-charcoal-200 hover:bg-white/20';
+              b.className = 'modal-date-btn px-3 py-1 rounded-full text-xs font-medium transition-colors bg-white/10 text-charcoal-200 hover:bg-white/20';
             });
-            btn.className =
-              'modal-date-btn px-3 py-1 rounded-full text-xs font-medium transition-colors bg-white text-charcoal-900';
+            btn.className = 'modal-date-btn px-3 py-1 rounded-full text-xs font-medium transition-colors bg-white text-charcoal-900';
+            syncModalPricing();
           });
         });
-
-        const countSpan = document.getElementById('modalTravelerCount');
-        const totalSpan = document.getElementById('modalTotalCost');
 
         document.getElementById('decTravelers').addEventListener('click', () => {
           if (travelers > 1) {
             travelers -= 1;
-            countSpan.textContent = String(travelers);
-            totalSpan.textContent = formatINR(exp.price * travelers);
+            syncModalPricing();
           }
         });
 
         document.getElementById('incTravelers').addEventListener('click', () => {
-          if (travelers < 8) {
+          if (travelers < 20) {
             travelers += 1;
-            countSpan.textContent = String(travelers);
-            totalSpan.textContent = formatINR(exp.price * travelers);
+            syncModalPricing();
           }
         });
 
         document.getElementById('modalReserveBtn').addEventListener('click', () => {
           closeExpeditionModal();
           const routeSelect = document.getElementById('routeSelect');
-          const groupInput = document.getElementById('groupSize');
-          const notesInput = document.getElementById('tripNotes');
-          const matchOption = Array.from(routeSelect.options).find((o) => o.value.includes(exp.title));
+          const matchOption = Array.from(routeSelect.options).find((o) => o.value.includes(exp.title.split(' ')[0]));
           if (matchOption) routeSelect.value = matchOption.value;
-          groupInput.value = String(travelers);
-          notesInput.value = `Interested in the ${selectedDate} departure for ${travelers} traveler(s).`;
+          document.getElementById('groupSize').value = String(travelers);
+          document.getElementById('tripNotes').value = `Interested in ${exp.title} (${selectedDate}) for ${travelers} traveler(s).`;
           document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
           showToast(`Pre-filled inquiry for ${exp.title}`);
         });
@@ -1383,58 +1702,77 @@
         document.body.style.overflow = '';
       }
 
-      // Render Dispatches Carousel
-      function renderDispatch() {
-        const d = DISPATCHES[dispatchIndex];
-        const card = document.getElementById('dispatchCard');
-        card.innerHTML = `
-          <div class="lg:col-span-8">
-            <i data-lucide="quote" class="w-8 h-8 text-charcoal-600"></i>
-            <p class="mt-4 text-xl sm:text-2xl font-light leading-relaxed text-white">
-              “${d.quote}”
-            </p>
-          </div>
-          <div class="lg:col-span-4 lg:border-l lg:border-white/10 lg:pl-8 flex flex-col justify-between gap-4">
-            <div>
-              <p class="text-base font-semibold text-white">${d.author}</p>
-              <p class="text-xs text-charcoal-400 mt-0.5">${d.role}</p>
-            </div>
-            <div class="pt-4 border-t border-white/10">
-              <span class="block text-[10px] uppercase tracking-editorial text-charcoal-500">Expedition</span>
-              <p class="text-sm font-medium text-charcoal-200 mt-0.5">${d.route}</p>
-              <p class="text-xs text-charcoal-500 mt-0.5">${d.date}</p>
-            </div>
-            <div class="flex items-center gap-1.5 pt-2">
-              ${DISPATCHES.map(
-                (_, idx) =>
-                  `<span class="h-1 rounded-full transition-all ${
-                    idx === dispatchIndex ? 'w-6 bg-white' : 'w-2 bg-charcoal-700'
-                  }"></span>`
-              ).join('')}
-            </div>
-          </div>
-        `;
-        if (window.lucide) lucide.createIcons();
+      // Scroll Reveal & Animated Counters
+      function setupAnimations() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Animate hero counters once on load
+        document.querySelectorAll('.stat-counter').forEach((el) => {
+          const target = Number(el.getAttribute('data-target') || 0);
+          const suffix = el.getAttribute('data-suffix') || '';
+          const duration = 900;
+          const start = performance.now();
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = Math.max(1, Math.round(target * eased));
+            el.textContent = `${val}${suffix}`;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
       }
 
       function setupEvents() {
-        // Terrain filter buttons
-        document.getElementById('terrainFilters').addEventListener('click', (e) => {
-          const btn = e.target.closest('.filter-pill');
-          if (!btn) return;
-          activeTerrain = btn.getAttribute('data-terrain');
-          document.querySelectorAll('.filter-pill').forEach((b) => {
-            b.className =
-              'filter-pill px-4 py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200';
+        // Hero mode toggle
+        document.querySelectorAll('.hero-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-hero-mode');
+            setHeroMode(mode);
+            // Also sync direction filter
+            const targetDir = mode === 'inbound' ? 'Inbound' : 'Outbound';
+            const tab = document.querySelector(`.dir-tab[data-direction="${targetDir}"]`);
+            if (tab) tab.click();
           });
-          btn.className =
-            'filter-pill px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white';
+        });
+
+        // Direction tabs
+        document.getElementById('directionTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.dir-tab');
+          if (!btn) return;
+          activeDirection = btn.getAttribute('data-direction');
+          document.querySelectorAll('.dir-tab').forEach((b) => {
+            b.className = 'dir-tab px-4 py-2 rounded-full text-xs font-medium transition-colors text-charcoal-600 hover:text-charcoal-900';
+          });
+          btn.className = 'dir-tab px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white';
           renderExpeditions();
         });
 
-        // Duration & search
-        document.getElementById('durationFilter').addEventListener('change', (e) => {
-          activeDuration = e.target.value;
+        // Category filter buttons
+        document.getElementById('categoryFilters').addEventListener('click', (e) => {
+          const btn = e.target.closest('.filter-pill');
+          if (!btn) return;
+          activeCategory = btn.getAttribute('data-category');
+          document.querySelectorAll('.filter-pill').forEach((b) => {
+            b.className = 'filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200';
+          });
+          btn.className = 'filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white';
+          renderExpeditions();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          activeSort = e.target.value;
           renderExpeditions();
         });
 
@@ -1443,25 +1781,31 @@
           renderExpeditions();
         });
 
-        // Reset filters
         function resetAllFilters() {
-          activeTerrain = 'all';
-          activeDuration = 'all';
+          activeDirection = 'all';
+          activeCategory = 'all';
+          activeSort = 'featured';
           searchQuery = '';
-          document.getElementById('durationFilter').value = 'all';
+          document.getElementById('sortSelect').value = 'featured';
           document.getElementById('searchInput').value = '';
-          document.querySelectorAll('.filter-pill').forEach((b) => {
-            const isAll = b.getAttribute('data-terrain') === 'all';
+          document.querySelectorAll('.dir-tab').forEach((b) => {
+            const isAll = b.getAttribute('data-direction') === 'all';
             b.className = isAll
-              ? 'filter-pill px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white'
-              : 'filter-pill px-4 py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200';
+              ? 'dir-tab px-4 py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white'
+              : 'dir-tab px-4 py-2 rounded-full text-xs font-medium transition-colors text-charcoal-600 hover:text-charcoal-900';
+          });
+          document.querySelectorAll('.filter-pill').forEach((b) => {
+            const isAll = b.getAttribute('data-category') === 'all';
+            b.className = isAll
+              ? 'filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-semibold transition-colors bg-charcoal-900 text-white'
+              : 'filter-pill shrink-0 px-4 py-2.5 sm:py-2 rounded-full text-xs font-medium transition-colors bg-charcoal-100 text-charcoal-700 hover:bg-charcoal-200';
           });
           renderExpeditions();
         }
         document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
         document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
 
-        // Card clicks (delegation)
+        // Expedition card delegation
         document.getElementById('expeditionsGrid').addEventListener('click', (e) => {
           const saveBtn = e.target.closest('.save-route-btn');
           if (saveBtn) {
@@ -1474,14 +1818,96 @@
           }
         });
 
-        // Philosophy Mood Jump buttons
-        document.querySelectorAll('.mood-jump-btn').forEach((btn) => {
+        // Configurator events
+        document.querySelectorAll('.cfg-dir-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const targetTerrain = btn.getAttribute('data-mood-terrain');
-            const filterBtn = document.querySelector(`.filter-pill[data-terrain="${targetTerrain}"]`);
-            if (filterBtn) filterBtn.click();
-            document.getElementById('expeditions').scrollIntoView({ behavior: 'smooth' });
+            cfgDir = btn.getAttribute('data-cfg-dir');
+            document.querySelectorAll('.cfg-dir-btn').forEach((b) => {
+              const active = b.getAttribute('data-cfg-dir') === cfgDir;
+              b.className = active
+                ? 'cfg-dir-btn p-3.5 rounded-2xl border text-left transition-colors bg-white text-charcoal-900 border-white'
+                : 'cfg-dir-btn p-3.5 rounded-2xl border text-left transition-colors bg-charcoal-800 text-white border-white/10 hover:border-white/30';
+            });
+            renderConfigurator();
           });
+        });
+
+        document.querySelectorAll('.cfg-seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            cfgSeg = btn.getAttribute('data-cfg-seg');
+            document.querySelectorAll('.cfg-seg-btn').forEach((b) => {
+              const active = b.getAttribute('data-cfg-seg') === cfgSeg;
+              b.className = active
+                ? 'cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-semibold transition-colors bg-white text-charcoal-900 border-white'
+                : 'cfg-seg-btn px-3 py-2.5 rounded-xl border text-xs font-medium transition-colors bg-charcoal-800 text-charcoal-200 border-white/10 hover:border-white/30';
+            });
+            renderConfigurator();
+          });
+        });
+
+        document.getElementById('cfgDays').addEventListener('input', (e) => {
+          cfgDays = Number(e.target.value);
+          renderConfigurator();
+        });
+
+        document.getElementById('cfgGuests').addEventListener('input', (e) => {
+          cfgGuests = Number(e.target.value);
+          renderConfigurator();
+        });
+
+        document.getElementById('cfgAddons').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cfg-addon-btn');
+          if (!btn) return;
+          const name = btn.getAttribute('data-addon');
+          const cost = Number(btn.getAttribute('data-cost'));
+          const exists = cfgAddons.some((a) => a.name === name);
+          if (exists) {
+            cfgAddons = cfgAddons.filter((a) => a.name !== name);
+            btn.className = 'cfg-addon-btn px-3.5 py-2 rounded-full border border-white/15 bg-charcoal-800 text-xs text-charcoal-200 hover:border-white/40 transition-colors';
+          } else {
+            cfgAddons.push({ name, cost });
+            btn.className = 'cfg-addon-btn px-3.5 py-2 rounded-full border border-white bg-white text-xs font-semibold text-charcoal-900 transition-colors';
+          }
+          renderConfigurator();
+        });
+
+        document.getElementById('cfgApplyToFormBtn').addEventListener('click', () => {
+          const title = document.getElementById('cfgSummaryTitle').textContent;
+          const total = document.getElementById('cfgTotalPrice').textContent;
+          document.getElementById('routeSelect').value = 'Custom Route — Built via Configurator';
+          document.getElementById('groupSize').value = String(cfgGuests);
+          document.getElementById('tripNotes').value = `Configured Blueprint: ${title} (${cfgDays} days, ${cfgGuests} traveler(s), est. ${total}).${cfgAddons.length ? ' Add-ons: ' + cfgAddons.map((a) => a.name).join(', ') + '.' : ''}`;
+          document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
+          showToast('Trip blueprint loaded into inquiry form');
+        });
+
+        // Model Comparison vs GI Artisans toggle
+        document.querySelectorAll('.model-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-model-view');
+            document.querySelectorAll('.model-tab-btn').forEach((b) => {
+              const active = b.getAttribute('data-model-view') === view;
+              b.className = active
+                ? 'model-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-charcoal-900 text-white transition-colors'
+                : 'model-tab-btn px-4 py-2 rounded-full text-xs font-medium text-charcoal-600 hover:text-charcoal-900 transition-colors';
+            });
+            document.getElementById('modelCompareView').classList.toggle('hidden', view !== 'compare');
+            document.getElementById('modelArtisansView').classList.toggle('hidden', view !== 'artisans');
+          });
+        });
+
+        // Customer Segment Tabs
+        document.getElementById('segmentTabs').addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-tab');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-seg-idx'));
+          document.querySelectorAll('.seg-tab').forEach((b) => {
+            const active = Number(b.getAttribute('data-seg-idx')) === idx;
+            b.className = active
+              ? 'seg-tab text-left p-4 rounded-2xl border bg-charcoal-900 text-white border-charcoal-900 transition-colors'
+              : 'seg-tab text-left p-4 rounded-2xl border bg-charcoal-50 text-charcoal-900 border-charcoal-200 hover:border-charcoal-400 transition-colors';
+          });
+          renderSegment(idx);
         });
 
         // Modal close
@@ -1509,25 +1935,13 @@
           if (btn) toggleSaveRoute(btn.getAttribute('data-remove-id'));
         });
         document.getElementById('inquireShortlistBtn').addEventListener('click', () => {
-          const names = savedIds
-            .map((id) => EXPEDITIONS.find((e) => e.id === id)?.title)
-            .filter(Boolean);
+          const names = savedIds.map((id) => EXPEDITIONS.find((e) => e.id === id)?.title).filter(Boolean);
           closeDrawer();
           if (names.length > 0) {
-            document.getElementById('tripNotes').value = `Shortlisted routes: ${names.join(', ')}. Please share availability and dossiers.`;
+            document.getElementById('tripNotes').value = `Shortlisted journeys: ${names.join(', ')}. Please share detailed transparent pricing and availability.`;
             document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
-            showToast('Shortlist added to your trip inquiry');
+            showToast('Shortlist added to your inquiry');
           }
-        });
-
-        // Dispatches carousel
-        document.getElementById('prevDispatchBtn').addEventListener('click', () => {
-          dispatchIndex = (dispatchIndex - 1 + DISPATCHES.length) % DISPATCHES.length;
-          renderDispatch();
-        });
-        document.getElementById('nextDispatchBtn').addEventListener('click', () => {
-          dispatchIndex = (dispatchIndex + 1) % DISPATCHES.length;
-          renderDispatch();
         });
 
         // Mobile menu
@@ -1553,22 +1967,26 @@
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('fullName').value.trim();
-          const email = document.getElementById('email').value.trim();
+          const contact = document.getElementById('email').value.trim();
           const route = document.getElementById('routeSelect').value;
           const month = document.getElementById('travelMonth').value;
           const size = document.getElementById('groupSize').value || '1';
+          const segment = document.getElementById('travelStyle').value;
+          const notes = document.getElementById('tripNotes').value.trim();
 
-          if (!name || !email || !email.includes('@')) {
-            formError.textContent = 'Please enter your name and a valid email address.';
+          if (!name || !contact) {
+            formError.textContent = 'Please enter your name and an email address or phone number.';
             formError.classList.remove('hidden');
             return;
           }
 
           formError.classList.add('hidden');
           form.classList.add('hidden');
-          successText.textContent = `Thank you, ${name}. Our route captains have logged your request for "${route}" (${size} traveler${Number(size) > 1 ? 's' : ''}, ${month}) and will reach out to ${email} within 24 hours.`;
+          successText.textContent = `Thank you, ${name}. Your ${segment} request for "${route}" (${size} traveler${Number(size) > 1 ? 's' : ''}, ${month}) is ready. Tap below to send it straight to our Patna Route Desk on WhatsApp for fastest confirmation.`;
+          const waSummary = `Hi Undiscovered Roads! Name: ${name} | Contact: ${contact} | Route: ${route} | Window: ${month} | Travelers: ${size} | Segment: ${segment}${notes ? ' | Notes: ' + notes : ''}`;
+          document.getElementById('successWhatsappBtn').href = `https://wa.me/917903143364?text=${encodeURIComponent(waSummary)}`;
           successBox.classList.remove('hidden');
-          showToast('Expedition inquiry received');
+          showToast('Itinerary request prepared');
         });
 
         document.getElementById('newInquiryBtn').addEventListener('click', () => {
@@ -1582,12 +2000,11 @@
           e.preventDefault();
           const input = document.getElementById('newsletterEmail');
           if (input.value.trim()) {
-            showToast('Subscribed to Undiscovered Roads monthly dispatches');
+            showToast('Subscribed to Undiscovered Roads dispatches');
             input.value = '';
           }
         });
 
-        // Escape key closes modals
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeExpeditionModal();
@@ -1598,9 +2015,11 @@
 
       // Initialize
       renderExpeditions();
+      renderConfigurator();
+      renderSegment(0);
       updateShortlistUI();
-      renderDispatch();
       setupEvents();
+      setupAnimations();
       if (window.lucide) lucide.createIcons();
     })();
   </script>
