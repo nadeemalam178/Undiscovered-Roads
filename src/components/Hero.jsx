@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, Compass } from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { HERO_CONTENT, IMPACT_METRICS } from '../data/siteData';
 import { MithilaMandala, MithilaLotusMark } from './MithilaArt';
 
@@ -52,7 +52,6 @@ export default function Hero({ mode, onChangeMode }) {
       ref={sectionRef}
       className="relative min-h-[94svh] flex items-end bg-charcoal-950 text-paper-100 pt-28 pb-12 sm:pb-16 overflow-hidden"
     >
-      {/* Parallax Crossfading Background Photography */}
       <motion.div
         style={{ y: bgY, scale: bgScale }}
         className="absolute inset-0 will-change-transform"
@@ -63,7 +62,7 @@ export default function Hero({ mode, onChangeMode }) {
             src={data.image}
             alt={data.imageAlt}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.9 }}
+            animate={{ opacity: 0.92 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 w-full h-full object-cover object-center"
@@ -73,27 +72,24 @@ export default function Hero({ mode, onChangeMode }) {
 
       <div className="hero-vignette absolute inset-0" />
 
-      {/* Rotating Madhubani Kachni Mandala Watermark */}
       <motion.div
         style={{ rotate: mandalaRotate }}
-        className="absolute -right-28 -top-24 sm:-right-20 sm:-top-16 w-[380px] h-[380px] sm:w-[560px] sm:h-[560px] opacity-[0.11] pointer-events-none"
+        className="absolute -right-28 -top-24 sm:-right-20 sm:-top-16 w-[380px] h-[380px] sm:w-[560px] sm:h-[560px] opacity-[0.1] pointer-events-none"
       >
         <MithilaMandala variant="dark" className="w-full h-full animate-spin-slow" />
       </motion.div>
 
-      {/* Main Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8">
-            {/* Two-Way Mode Switcher with Framer Motion layoutId */}
             <div
               className="inline-flex p-1 rounded-full bg-charcoal-950/75 border border-paper-100/20 backdrop-blur-md mb-7"
               role="tablist"
               aria-label="Travel focus mode"
             >
               {[
-                { key: 'inbound', label: 'Inbound · Discover Bihar' },
-                { key: 'outbound', label: 'Outbound · India & Global' },
+                { key: 'inbound', label: 'Inbound · Bihar' },
+                { key: 'outbound', label: 'Outbound · East, Himalaya & Nepal' },
               ].map((tab) => {
                 const active = mode === tab.key;
                 return (
@@ -120,22 +116,20 @@ export default function Hero({ mode, onChangeMode }) {
               })}
             </div>
 
-            {/* Editorial Eyebrow */}
-            <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-paper-200/80 mb-3">
+            <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-paper-200/85 mb-3">
               <MithilaLotusMark variant="dark" />
               <span>{data.eyebrow}</span>
             </div>
 
-            {/* Masked Editorial Serif Headline */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={mode}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -14 }}
+                exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.25rem] font-normal tracking-[-0.02em] leading-[0.98] text-paper-50">
+                <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal tracking-[-0.02em] leading-[0.96] text-paper-50">
                   {data.headlineLead}{' '}
                   <span className="italic font-normal text-paper-200">{data.headlineItalic}</span>{' '}
                   {data.headlineTail}
@@ -146,12 +140,11 @@ export default function Hero({ mode, onChangeMode }) {
               </motion.div>
             </AnimatePresence>
 
-            {/* Primary CTAs */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <motion.a
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                href="#expeditions"
+                href="#destinations"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-paper-100 text-charcoal-950 text-sm font-semibold hover:bg-paper-200 transition-colors"
               >
                 {data.ctaText}
@@ -160,30 +153,27 @@ export default function Hero({ mode, onChangeMode }) {
               <motion.a
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                href="#frames"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper-100/30 bg-charcoal-950/45 backdrop-blur-md text-paper-50 text-sm font-medium hover:bg-paper-100/10 transition-colors"
+                href="#pinddaan"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-paper-100/35 bg-charcoal-950/50 backdrop-blur-md text-paper-50 text-sm font-medium hover:bg-paper-100/12 transition-colors"
               >
-                <Compass className="w-4 h-4" />
-                Scroll Field Frames
+                Pinddaan at Gaya Ji
               </motion.a>
             </div>
           </div>
 
-          {/* Right Archival Coordinate Stamp */}
           <div className="hidden lg:flex lg:col-span-4 flex-col items-end justify-end text-right pb-2">
-            <div className="mithila-frame-dark px-5 py-4 bg-charcoal-950/60 backdrop-blur-md max-w-xs">
+            <div className="mithila-frame-dark px-5 py-4 bg-charcoal-950/65 backdrop-blur-md max-w-xs">
               <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-400">
-                Active Dispatch Folio
+                Active Route Coordinates
               </p>
               <p className="mt-1.5 font-mono text-xs text-paper-100">{data.coord}</p>
               <p className="mt-2 text-xs text-charcoal-300 font-light leading-relaxed">
-                Monochrome Kachni heritage meets slow, community-owned multi-day travel.
+                Bihar · West Bengal · Odisha · Uttar Pradesh · Sikkim · Nepal
               </p>
             </div>
           </div>
         </div>
 
-        {/* Impact Metrics Strip */}
         <div className="mt-12 sm:mt-16 pt-8 border-t border-paper-100/15 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
           {IMPACT_METRICS.map((item) => (
             <div key={item.label}>

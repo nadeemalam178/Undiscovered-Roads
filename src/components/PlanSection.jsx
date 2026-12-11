@@ -5,24 +5,24 @@ import { CONTACT } from '../data/siteData';
 import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark } from './MithilaArt';
 
 const ROUTE_OPTIONS = [
+  'Pinddaan at Gaya Ji (Vishnupad & Phalgu Seva)',
   'Custom Route — Built via Configurator',
-  'Buddhist & Jain Circuit (4 Days)',
-  'Ramayana, Sikh & Sufi Trail (4 Days)',
-  'Eco & Wildlife Circuit (5 Days)',
-  'Craft, Handloom & Village Circuit (4 Days)',
-  'Darjeeling & Sikkim Mist Escape (6 Days)',
-  'Nepal & Bhutan Cultural Overland (7 Days)',
-  'Varanasi & Kolkata Heritage Trail (4 Days)',
-  'Kerala, Himachal, Dubai or Thailand (7 Days)',
+  'Nalanda, Rajgir, Bodh Gaya, Barabar & Vaishali (4 Days)',
+  'Valmiki Tiger Reserve & Rohtas Fort (5 Days)',
+  'Varanasi & Ayodhya Sacred Circuit (4 Days)',
+  'Bhubaneswar, Puri, Konark & Chilika (5 Days)',
+  'Kolkata, Digha & Mandarmani Escape (4 Days)',
+  'Darjeeling, North & South Sikkim (7 Days)',
+  'Kathmandu, Pokhara & Muktinath Overland (7 Days)',
 ];
 
-const WINDOWS = ['Jan – Mar 2027', 'Apr – Jun 2027', 'Jul – Sep 2027', 'Oct – Dec 2027', 'Flexible'];
+const WINDOWS = ['Jan – Mar 2027', 'Apr – Jun 2027', 'Jul – Sep 2027', 'Pitru Paksha / Oct – Dec 2027', 'Flexible'];
 
 const SEGMENTS_OPTS = [
-  'Spiritual & Cultural',
-  'Bihar Diaspora / NRI',
-  'Outbound Family / Couple',
-  'School / University / Corporate',
+  'Gaya Ji Pinddaan & Family Seva',
+  'Heritage & Spiritual Travellers',
+  'Family / Couple Outbound Holiday',
+  'School / University / Corporate Group',
 ];
 
 export default function PlanSection({ prefillData, onToast }) {
@@ -42,7 +42,13 @@ export default function PlanSection({ prefillData, onToast }) {
       const match = ROUTE_OPTIONS.find((opt) =>
         opt.toLowerCase().includes(prefillData.route.toLowerCase())
       );
-      setRouteSelect(match || ROUTE_OPTIONS[0]);
+      setRouteSelect(match || ROUTE_OPTIONS[1]);
+    }
+    if (prefillData.segment) {
+      const segMatch = SEGMENTS_OPTS.find((s) =>
+        s.toLowerCase().includes(prefillData.segment.toLowerCase())
+      );
+      if (segMatch) setTravelStyle(segMatch);
     }
     if (prefillData.groupSize) setGroupSize(prefillData.groupSize);
     if (prefillData.notes) setTripNotes(prefillData.notes);
@@ -88,20 +94,18 @@ export default function PlanSection({ prefillData, onToast }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Left Copy & Patna Route Desk Card */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-charcoal-500">
               <MithilaLotusMark variant="light" />
               <span>Start Planning</span>
             </div>
             <h2 className="mt-2.5 font-serif text-4xl sm:text-5xl tracking-tight text-charcoal-950 leading-[1.03]">
-              Plan your Bihar circuit or <span className="italic">global</span> departure.
+              Talk directly to our <span className="italic">Patna</span> desk.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-charcoal-600 font-light leading-relaxed">
-              Share your preferred circuit, outbound destination, or group dates. Our Patna route desk responds within 24 hours with a transparent, zero-hidden-fee itinerary.
+              Whether you are arranging Gaya Ji Pinddaan for elders, exploring Barabar and Nalanda, or heading out to Sikkim, Odisha, or Muktinath—we reply within 24 hours with a clear written itinerary.
             </p>
 
-            {/* Archival Direct Route Desk Card */}
             <div className="mt-8 relative p-6 sm:p-7 bg-charcoal-950 text-paper-100 mithila-frame-dark">
               <MithilaCornerAccent position="tl" variant="dark" />
               <MithilaCornerAccent position="tr" variant="dark" />
@@ -119,10 +123,6 @@ export default function PlanSection({ prefillData, onToast }) {
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs">
                     <a href={CONTACT.phones[0].href} className="hover:text-paper-50 transition-colors">
                       {CONTACT.phones[0].label}
-                    </a>
-                    <span className="text-charcoal-600">|</span>
-                    <a href={CONTACT.phones[1].href} className="hover:text-paper-50 transition-colors">
-                      {CONTACT.phones[1].label}
                     </a>
                   </div>
                 </div>
@@ -153,7 +153,6 @@ export default function PlanSection({ prefillData, onToast }) {
             </div>
           </div>
 
-          {/* Right Form Folio */}
           <div className="lg:col-span-7">
             <div className="relative bg-white p-6 sm:p-10 mithila-frame shadow-sm">
               <MithilaCornerAccent position="tl" variant="light" />
@@ -213,7 +212,7 @@ export default function PlanSection({ prefillData, onToast }) {
                           htmlFor="routeSelect"
                           className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
                         >
-                          Circuit or Package
+                          Circuit or Seva
                         </label>
                         <select
                           id="routeSelect"
@@ -295,14 +294,14 @@ export default function PlanSection({ prefillData, onToast }) {
                         htmlFor="tripNotes"
                         className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
                       >
-                        Notes, Add-Ons or Custom Ideas
+                        Notes, Ritual Preferences or Custom Stops
                       </label>
                       <textarea
                         id="tripNotes"
                         rows={3}
                         value={tripNotes}
                         onChange={(e) => setTripNotes(e.target.value)}
-                        placeholder="Mention any workshops (Madhubani, Bhagalpuri Silk), visa assistance, or custom dates..."
+                        placeholder="Share preferred dates, Gaya Ji Pinddaan family requirements, elder assistance, or specific stops..."
                         className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-950 resize-none transition-colors"
                       />
                     </div>
@@ -333,8 +332,8 @@ export default function PlanSection({ prefillData, onToast }) {
                       Itinerary Request Ready
                     </h3>
                     <p className="mt-2.5 text-sm text-charcoal-600 max-w-md mx-auto leading-relaxed">
-                      Thank you, {submitted.name}. Your {submitted.segment} request for “{submitted.route}” ({submitted.size} traveler
-                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Tap below to send it straight to our Patna Route Desk on WhatsApp for fastest confirmation.
+                      Thank you, {submitted.name}. Your request for “{submitted.route}” ({submitted.size} traveler
+                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Tap below to send it directly to our Patna Route Desk on WhatsApp.
                     </p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
                       <a

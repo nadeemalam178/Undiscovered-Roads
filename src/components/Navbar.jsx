@@ -4,11 +4,11 @@ import { Bookmark, Menu, Phone, X } from 'lucide-react';
 import { CONTACT } from '../data/siteData';
 
 const NAV_LINKS = [
+  { href: '#destinations', label: 'Destinations' },
+  { href: '#pinddaan', label: 'Pinddaan · Gaya Ji' },
   { href: '#frames', label: 'Field Frames' },
   { href: '#expeditions', label: 'Circuits' },
   { href: '#builder', label: 'Trip Builder' },
-  { href: '#model', label: 'Craft & Model' },
-  { href: '#segments', label: 'Travelers' },
   { href: '#plan', label: 'Route Desk' },
 ];
 
@@ -29,11 +29,10 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
     <header
       className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ease-editorial ${
         scrolled
-          ? 'bg-charcoal-950/90 backdrop-blur-xl border-b border-paper-100/12 py-0'
-          : 'bg-gradient-to-b from-charcoal-950/80 to-transparent py-1.5'
+          ? 'bg-charcoal-950/92 backdrop-blur-xl border-b border-paper-100/12 py-0'
+          : 'bg-gradient-to-b from-charcoal-950/85 to-transparent py-1.5'
       } text-paper-100`}
     >
-      {/* Top hairline scroll progress bar */}
       <motion.div
         style={{ scaleX }}
         className="absolute top-0 left-0 right-0 h-[2px] bg-paper-100 origin-left z-50"
@@ -41,7 +40,6 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
-          {/* Brand Logo */}
           <a href="#top" className="flex items-center gap-3 group focus:outline-none">
             <img
               src="/assets/logo.png"
@@ -58,8 +56,10 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
             </div>
           </a>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7 text-xs tracking-[0.12em] uppercase text-charcoal-300" aria-label="Primary">
+          <nav
+            className="hidden lg:flex items-center gap-6 text-[11px] tracking-[0.14em] uppercase text-charcoal-300"
+            aria-label="Primary"
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -71,7 +71,6 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
             ))}
           </nav>
 
-          {/* Right Controls */}
           <div className="flex items-center gap-2 sm:gap-3">
             <motion.button
               whileTap={{ scale: 0.95 }}
@@ -93,10 +92,10 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
             </motion.button>
 
             <a
-              href="#builder"
+              href="#plan"
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold tracking-wide hover:bg-paper-200 transition-colors"
             >
-              Build Your Trip
+              Plan a Trip
             </a>
 
             <button
@@ -112,7 +111,6 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -142,11 +140,11 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
                   Call Desk
                 </a>
                 <a
-                  href="#builder"
+                  href="#plan"
                   onClick={() => setMobileOpen(false)}
                   className="flex-1 inline-flex items-center justify-center px-3 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold"
                 >
-                  Build Your Trip
+                  Plan a Trip
                 </a>
               </div>
             </div>

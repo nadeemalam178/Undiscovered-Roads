@@ -7,6 +7,8 @@ import { Compass, MessageCircle, SlidersHorizontal } from 'lucide-react';
 import { CONTACT, EXPEDITIONS } from './data/siteData';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import DestinationsAtlas from './components/DestinationsAtlas';
+import PinddaanSection from './components/PinddaanSection';
 import ScrollGallery from './components/ScrollGallery';
 import ExpeditionsSection from './components/ExpeditionsSection';
 import TripBuilder from './components/TripBuilder';
@@ -41,7 +43,6 @@ export default function App() {
   const [toastMsg, setToastMsg] = useState('');
   const toastTimerRef = useRef(null);
 
-  // Initialize Lenis smooth scroll synced with GSAP ScrollTrigger
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
@@ -59,7 +60,6 @@ export default function App() {
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth anchor navigation
     const handleAnchor = (e) => {
       const link = e.target.closest('a[href^="#"]');
       if (!link) return;
@@ -80,16 +80,14 @@ export default function App() {
     };
   }, []);
 
-  // Persist shortlist
   useEffect(() => {
     try {
       localStorage.setItem('ur_saved_routes', JSON.stringify(savedIds));
     } catch {
-      // ignore storage quota errors
+      // ignore storage errors
     }
   }, [savedIds]);
 
-  // Escape key closes modal/drawer
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -136,6 +134,28 @@ export default function App() {
   const scrollToPlan = () => {
     const el = document.getElementById('plan');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handlePlanDestination = (place) => {
+    setPrefillData({
+      route: place.name.toLowerCase().includes('gaya') ? 'Pinddaan' : place.region,
+      notes: `Interested in visiting ${place.name} (${place.region}). Please share a custom itinerary and transparent fare.`,
+      _ts: Date.now(),
+    });
+    scrollToPlan();
+    showToast(`Pre-filled inquiry for ${place.name}`);
+  };
+
+  const handleRequestPinddaan = () => {
+    setPrefillData({
+      route: 'Pinddaan at Gaya Ji',
+      segment: 'Gaya Ji Pinddaan',
+      notes:
+        'Family inquiry for Pinddaan at Gaya Ji (Vishnupad Temple & Phalgu River). Please share verified Gayawal Panda coordination, elder-friendly stay options, and transparent seva details.',
+      _ts: Date.now(),
+    });
+    scrollToPlan();
+    showToast('Gaya Ji Pinddaan Seva loaded in inquiry form');
   };
 
   const handleApplyBlueprint = ({ title, days, guests, total, addons }) => {
@@ -187,6 +207,10 @@ export default function App() {
       <main>
         <Hero mode={heroMode} onChangeMode={handleHeroModeChange} />
 
+        <DestinationsAtlas onPlanDestination={handlePlanDestination} />
+
+        <PinddaanSection onRequestPinddaan={handleRequestPinddaan} />
+
         <ScrollGallery onSelectExpedition={(id) => setModalExpId(id)} />
 
         <ExpeditionsSection
@@ -229,17 +253,16 @@ export default function App() {
         onInquire={handleInquireShortlist}
       />
 
-      {/* Mobile Sticky Quick-Action Bar */}
       <nav
         aria-label="Mobile quick actions"
         className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-charcoal-950/95 backdrop-blur-md border-t border-paper-100/15 px-3 py-2.5 flex items-center justify-between gap-2 text-paper-50"
       >
         <a
-          href="#expeditions"
+          href="#destinations"
           className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-paper-100/10 text-xs font-medium text-paper-50 active:bg-paper-100/20"
         >
           <Compass className="w-4 h-4" />
-          Circuits
+          Places
         </a>
         <a
           href={`https://wa.me/${CONTACT.whatsappNumber}`}
@@ -251,15 +274,14 @@ export default function App() {
           WhatsApp
         </a>
         <a
-          href="#builder"
+          href="#pinddaan"
           className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold active:bg-paper-200"
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
-          Trip Builder
+          Gaya Ji
         </a>
       </nav>
 
-      {/* Toast Notification */}
       <AnimatePresence>
         {toastMsg && (
           <motion.div
