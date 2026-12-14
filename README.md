@@ -132,4 +132,4 @@ This codebase is private and proprietary to **Undiscovered Roads**. All rights r
 
 - 📞 +91 91559 95944
 - ✉️ udroads56@gmail.com
-- 🌐 [undiscoveredroads.com](https://undiscoveredroads.com) *(when live)*
+- 💬 WhatsApp: [wa.me/919155995944](https://wa.me/919155995944)
