@@ -101,7 +101,7 @@ export default function ScrollGallery({ onSelectExpedition }) {
             <div className="flex items-center justify-between w-full font-mono text-[11px] uppercase tracking-editorial text-charcoal-500">
               <span>Scroll to glide</span>
               <span className="tabular-nums text-charcoal-900">
-                {String(Math.min(EDITORIAL_FRAMES.length, Math.max(1, Math.round(progress * (EDITORIAL_FRAMES.length - 1)) + 1))).padStart(2, '0')} / 0{EDITORIAL_FRAMES.length}
+                {String(Math.min(EDITORIAL_FRAMES.length, Math.max(1, Math.round(progress * (EDITORIAL_FRAMES.length - 1)) + 1))).padStart(2, '0')} / {String(EDITORIAL_FRAMES.length).padStart(2, '0')}
               </span>
             </div>
             <div className="w-full h-[2px] bg-charcoal-200 overflow-hidden">
