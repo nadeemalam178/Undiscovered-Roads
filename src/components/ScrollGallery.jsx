@@ -90,7 +90,7 @@ export default function ScrollGallery({ onSelectExpedition }) {
           <div>
             <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-charcoal-500">
               <MithilaLotusMark variant="light" />
-              <span>Visual Field Dispatches</span>
+              <span>Journey Photo Gallery</span>
             </div>
             <h2 className="mt-2 font-serif text-5xl xl:text-6xl tracking-tight leading-[1.02] text-charcoal-950">
               Unexplored <span className="italic">Frames</span> Across the Route.
@@ -135,7 +135,7 @@ export default function ScrollGallery({ onSelectExpedition }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/65 via-transparent to-charcoal-950/20" />
                 <div className="absolute top-3 left-3 flex items-center gap-2">
                   <span className="px-2.5 py-1 bg-charcoal-950/85 text-paper-50 font-mono text-[10px] tracking-editorial uppercase">
-                    Folio {frame.folio}
+                    Photo {frame.folio}
                   </span>
                   <span className="px-2.5 py-1 bg-paper-100/95 text-charcoal-950 text-[10px] font-semibold tracking-wider uppercase">
                     {frame.tag}
@@ -174,7 +174,7 @@ export default function ScrollGallery({ onSelectExpedition }) {
           <div>
             <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-editorial text-charcoal-500">
               <MithilaLotusMark variant="light" />
-              <span>Visual Field Dispatches</span>
+              <span>Journey Photo Gallery</span>
             </div>
             <h2 className="mt-1.5 font-serif text-4xl sm:text-5xl text-charcoal-950 leading-none">
               Unexplored <span className="italic">Frames</span>
@@ -218,7 +218,7 @@ export default function ScrollGallery({ onSelectExpedition }) {
                   loading="lazy"
                 />
                 <span className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-charcoal-950/85 text-paper-50 font-mono text-[10px] tracking-editorial uppercase">
-                  Folio {frame.folio}
+                  Photo {frame.folio}
                 </span>
               </div>
               <div className="pt-3.5">

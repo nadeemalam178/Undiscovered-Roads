@@ -6,7 +6,7 @@ import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark, MithilaMandala } 
 
 const SEG_OPTIONS = [
   { key: 'Spiritual & Cultural', label: 'Spiritual & Heritage' },
-  { key: 'Bihar Diaspora / NRI', label: 'Diaspora & NRI' },
+  { key: 'Bihar Diaspora / NRI', label: 'NRIs & Family Abroad' },
   { key: 'Family & Youth', label: 'Family / Couple' },
   { key: 'Institutional & Group', label: 'College / Corporate' },
 ];
@@ -14,7 +14,7 @@ const SEG_OPTIONS = [
 const TITLE_MAP = {
   inbound: {
     'Spiritual & Cultural': 'Bihar Spiritual & Heritage Circuit',
-    'Bihar Diaspora / NRI': 'Roots & Village Heritage Immersion',
+    'Bihar Diaspora / NRI': 'Roots & Village Visit',
     'Family & Youth': 'Bihar Eco, Falls & Craft Escape',
     'Institutional & Group': 'Bihar Educational & Field Circuit',
   },
@@ -22,7 +22,7 @@ const TITLE_MAP = {
     'Spiritual & Cultural': 'Varanasi, Nepal & Bhutan Heritage Trail',
     'Bihar Diaspora / NRI': 'Custom Pan-India & Global Reunion Tour',
     'Family & Youth': 'Darjeeling, Sikkim & Global Holiday',
-    'Institutional & Group': 'Corporate / Campus Outbound Retreat',
+    'Institutional & Group': 'Corporate & Campus Group Tour',
   },
 };
 
@@ -53,7 +53,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
     const perPerson = basePerDay * days + addonPerPerson;
     const total = perPerson * guests;
     const title = TITLE_MAP[dir][seg] || 'Custom Undiscovered Roads Trip';
-    const waMsg = `Hi Undiscovered Roads! I configured a ${days}-day ${
+    const waMsg = `Hi Undiscovered Roads! I built a ${days}-day ${
       isInbound ? 'Inbound Bihar' : 'Outbound'
     } trip for ${guests} traveler(s) (${seg}).${
       selectedAddons.length ? ' Add-ons: ' + selectedAddons.map((a) => a.name).join(', ') + '.' : ''
@@ -84,10 +84,10 @@ export default function TripBuilder({ onApplyBlueprint }) {
             <span>Interactive Trip Builder</span>
           </div>
           <h2 className="mt-2.5 font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-paper-50 leading-[1.03]">
-            Configure your itinerary &amp; <span className="italic">transparent</span> estimate live.
+            Build your trip &amp; <span className="italic">clear</span> estimate live.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-charcoal-300 font-light leading-relaxed">
-            Mix Bihar’s cultural circuits with authentic GI-craft workshops—or customize an outbound departure with zero hidden charges.
+            Mix Bihar’s cultural trips with famous GI-craft workshops—or customize an outbound departure with zero hidden charges.
           </p>
         </div>
 
@@ -101,8 +101,8 @@ export default function TripBuilder({ onApplyBlueprint }) {
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
-                  { key: 'inbound', title: 'Inbound: Bihar', sub: 'Multi-day circuits & village life' },
-                  { key: 'outbound', title: 'Outbound: From Bihar', sub: 'India, Nepal, Bhutan & global' },
+                  { key: 'inbound', title: 'Inbound · Bihar', sub: 'Multi-day trips & village life' },
+                  { key: 'outbound', title: 'Beyond Bihar · East, Himalaya & Nepal', sub: 'India, Nepal, Bhutan & global' },
                 ].map((opt) => {
                   const active = dir === opt.key;
                   return (
@@ -231,7 +231,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
             <div className="flex items-start justify-between gap-4 border-b border-charcoal-200 pb-5">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-500">
-                  Live Trip Blueprint
+                  Your Trip Plan
                 </p>
                 <h3 className="mt-1.5 font-serif text-3xl text-charcoal-950 leading-tight">
                   {pricing.title}
@@ -298,7 +298,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
                 }
                 className="flex-1 py-3 px-5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors inline-flex items-center justify-center gap-1.5"
               >
-                Lock This Blueprint
+                Use This Plan
                 <ArrowRight className="w-3.5 h-3.5" />
               </motion.button>
               <a

@@ -90,7 +90,7 @@ export default function ExpeditionModal({ expedition, onClose, onReserve }) {
                   </div>
                   <div className="p-3.5 bg-paper-100 border border-charcoal-200">
                     <span className="block font-mono text-[10px] uppercase tracking-wider text-charcoal-500">
-                      Starting Fare
+                      Price starts at
                     </span>
                     <span className="text-sm font-semibold text-charcoal-950 tabular-nums mt-0.5 block">
                       {formatINR(expedition.price)} / person
@@ -109,7 +109,7 @@ export default function ExpeditionModal({ expedition, onClose, onReserve }) {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
                   <div className="md:col-span-7">
                     <h4 className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-500 mb-3">
-                      Route Outline
+                      Day-by-day plan
                     </h4>
                     <ul className="space-y-2.5 text-sm text-charcoal-700 font-light">
                       {expedition.itinerary.map((step) => (
@@ -141,7 +141,7 @@ export default function ExpeditionModal({ expedition, onClose, onReserve }) {
                   <div className="space-y-3">
                     <div>
                       <span className="block font-mono text-[10px] uppercase tracking-editorial text-charcoal-400 mb-2">
-                        Upcoming Windows
+                        Next departure dates
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {expedition.nextDates.map((d) => {
@@ -211,7 +211,7 @@ export default function ExpeditionModal({ expedition, onClose, onReserve }) {
                         onClick={() => onReserve(expedition, selectedDate, travelers)}
                         className="px-5 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors"
                       >
-                        Request Dossier →
+                        Get Full Details →
                       </button>
                     </div>
                   </div>

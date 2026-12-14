@@ -6,8 +6,8 @@ import { CONTACT } from '../data/siteData';
 const NAV_LINKS = [
   { href: '#destinations', label: 'Destinations' },
   { href: '#pinddaan', label: 'Pinddaan · Gaya Ji' },
-  { href: '#frames', label: 'Field Frames' },
-  { href: '#expeditions', label: 'Circuits' },
+  { href: '#frames', label: 'Photo Gallery' },
+  { href: '#expeditions', label: 'Trips' },
   { href: '#builder', label: 'Trip Builder' },
   { href: '#plan', label: 'Route Desk' },
 ];

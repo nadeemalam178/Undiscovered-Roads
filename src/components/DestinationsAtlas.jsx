@@ -48,7 +48,7 @@ export default function DestinationsAtlas({ onPlanDestination }) {
           {/* Scroll Arrows */}
           <div className="flex items-center gap-2.5 self-start lg:self-end">
             <span className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-500 mr-1 hidden sm:inline">
-              Glide Gallery
+              Scroll the photos
             </span>
             <button
               type="button"
@@ -260,7 +260,7 @@ export default function DestinationsAtlas({ onPlanDestination }) {
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-charcoal-200">
                   <div className="flex items-center gap-2 font-mono text-xs text-charcoal-600">
                     <Calendar className="w-3.5 h-3.5 text-charcoal-900" />
-                    <span>Best window: {selectedPlace.bestTime}</span>
+                    <span>Best time to visit: {selectedPlace.bestTime}</span>
                   </div>
 
                   <div className="flex flex-wrap gap-2.5">

@@ -88,8 +88,8 @@ export default function Hero({ mode, onChangeMode }) {
               aria-label="Travel focus mode"
             >
               {[
-                { key: 'inbound', label: 'Inbound · Bihar' },
-                { key: 'outbound', label: 'Outbound · East, Himalaya & Nepal' },
+                { key: 'inbound', label: 'Bihar Journeys · from Patna' },
+                { key: 'outbound', label: 'Beyond Bihar · East, Himalaya & Nepal' },
               ].map((tab) => {
                 const active = mode === tab.key;
                 return (

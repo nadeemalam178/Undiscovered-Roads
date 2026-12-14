@@ -37,7 +37,7 @@ export const HERO_CONTENT = {
 
 export const IMPACT_METRICS = [
   { target: 22, suffix: ' Places', label: 'Across 6 Regions' },
-  { target: 500, suffix: '+', label: 'Local Livelihoods Target' },
+  { target: 500, suffix: '+', label: 'Local Families We Aim to Support' },
   { target: 100, suffix: '%', label: 'Transparent Pricing' },
   { staticText: '24/7', label: 'Patna Route Desk' },
 ];
@@ -66,7 +66,7 @@ export const DESTINATION_REGIONS = [
         bestTime: 'Oct – Mar',
         image: '/assets/destinations/rajgir.jpg',
         description:
-          'Ringed by forested hills, home to the hilltop Vishwa Shanti Stupa, Gridhakuta Peak, ancient Cyclopean walls, and natural hot springs.',
+          'Ringed by forested hills, home to the hilltop Vishwa Shanti Stupa, Gridhakuta Peak, ancient massive stone walls, and natural hot springs.',
       },
       {
         id: 'nalanda',
@@ -106,7 +106,7 @@ export const DESTINATION_REGIONS = [
         bestTime: 'Oct – Feb',
         image: '/assets/destinations/rohtas.jpg',
         description:
-          'One of India’s largest hilltop forts perched 1,500 feet above the Son River valley, framed by sandstone escarpments and seasonal waterfalls.',
+          'One of India’s largest hilltop forts perched 1,500 feet above the Son River valley, framed by sandstone cliffs and seasonal waterfalls.',
       },
       {
         id: 'valmiki',
@@ -170,7 +170,7 @@ export const DESTINATION_REGIONS = [
   {
     id: 'odisha',
     name: 'Odisha',
-    tagline: 'Kalinga stone temples, sacred shores & Asia’s largest brackish lagoon',
+    tagline: 'Kalinga stone temples, sacred shores & Asia’s largest lagoon',
     places: [
       {
         id: 'bhubaneswar',
@@ -210,7 +210,7 @@ export const DESTINATION_REGIONS = [
         bestTime: 'Nov – Feb',
         image: '/assets/destinations/chilika.jpg',
         description:
-          'Quiet wooden boat journeys across Asia’s largest brackish lagoon—migratory flocks at Nalabana and dolphin sightings near Satapada.',
+          'Quiet wooden boat journeys across Asia’s largest lagoon—migratory flocks at Nalabana and dolphin sightings near Satapada.',
       },
     ],
   },
@@ -445,7 +445,7 @@ export const EXPEDITIONS = [
       'Door-to-Door Private AC Transport',
       'Verified Clean Boutique Stays',
       'Private Sunrise Boat & Ghat Guide',
-      'Elder-Friendly Darshan Pacing',
+      'Easy pace for elders at darshan',
     ],
     itinerary: [
       'Day 1: Patna to Varanasi — evening Ganga Aarti at Dashashwamedh Ghat',
@@ -472,7 +472,7 @@ export const EXPEDITIONS = [
       'Private AC Transfers Across Odisha',
       'Verified Heritage & Coastal Hotels',
       'Chilika Boat Excursion Permits',
-      'Transparent Fixed All-In Costing',
+      'One clear price, nothing extra',
     ],
     itinerary: [
       'Day 1: Bhubaneswar — Lingaraj Temple, Mukteswara & Udayagiri caves',
@@ -579,7 +579,7 @@ export const BUILDER_ADDONS = [
   { name: 'Madhubani Kachni Art Workshop', cost: 1200 },
   { name: 'Bhagalpuri Silk Loom Visit', cost: 900 },
   { name: 'Litti Chokha & Local Food Walk', cost: 800 },
-  { name: 'Sikkim / Mustang Permit Concierge', cost: 1400 },
+  { name: 'Sikkim / Mustang Permit Help', cost: 1400 },
 ];
 
 export const COMPARISON_ROWS = [
@@ -590,8 +590,8 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: 'Gaya Ji & Pilgrimages',
-    traditional: 'Unverified agents & unexpected ghat charges',
-    ours: 'Pre-arranged Gayawal Panda & transparent written seva',
+    traditional: 'Unverified agents & surprise extra charges at the ghat',
+    ours: 'Pandas (priests) arranged for you in advance, seva cost in writing',
   },
   {
     feature: 'Pricing Clarity',
@@ -600,7 +600,7 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: 'Community Share',
-    traditional: 'Middlemen capture majority of the spend',
+    traditional: 'Middlemen take most of the money',
     ours: 'Direct partnerships with local drivers, artisans & hosts',
   },
   {
@@ -612,9 +612,9 @@ export const COMPARISON_ROWS = [
 
 export const GI_ARTISANS = [
   {
-    tag: 'GI-Tagged Craft',
+    tag: 'Famous Bihar Crafts (GI-certified)',
     title: 'Madhubani Kachni & Bhagalpuri Silk',
-    body: 'Sit with Mithila fine-line ink artists and Bhagalpur Tussar silk weavers, supporting fair, direct purchases.',
+    body: 'Sit with Madhubani artists & Bhagalpur silk weavers—buy directly and fairly.',
     image: '/assets/craft.jpg',
   },
   {

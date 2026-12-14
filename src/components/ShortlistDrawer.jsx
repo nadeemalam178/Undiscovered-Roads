@@ -41,7 +41,7 @@ export default function ShortlistDrawer({ open, savedIds, onClose, onRemove, onI
               <div>
                 <h3 className="font-serif text-2xl text-charcoal-950">Saved Journeys</h3>
                 <p className="text-xs text-charcoal-500 mt-0.5">
-                  Compare your shortlisted circuits &amp; tours
+                  Compare your shortlisted trips &amp; tours
                 </p>
               </div>
               <button
@@ -104,7 +104,7 @@ export default function ShortlistDrawer({ open, savedIds, onClose, onRemove, onI
                 onClick={() => onInquire(items.map((i) => i.title))}
                 className="w-full py-3.5 px-5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Inquire About Saved Routes
+                Ask About Saved Trips
               </button>
             </div>
           </motion.div>

@@ -71,7 +71,7 @@ export default function SegmentsSection() {
               >
                 <div>
                   <span className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-400">
-                    Traveler Folio 0{activeIdx + 1}
+                    Traveler Card 0{activeIdx + 1}
                   </span>
                   <h3 className="mt-2 font-serif text-3xl sm:text-4xl text-paper-50 tracking-tight">
                     {current.title}

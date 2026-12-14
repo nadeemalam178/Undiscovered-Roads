@@ -212,7 +212,7 @@ export default function PlanSection({ prefillData, onToast }) {
                           htmlFor="routeSelect"
                           className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
                         >
-                          Circuit or Seva
+                          Choose a Trip or Seva
                         </label>
                         <select
                           id="routeSelect"
@@ -232,7 +232,7 @@ export default function PlanSection({ prefillData, onToast }) {
                           htmlFor="travelMonth"
                           className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
                         >
-                          Preferred Window
+                          When do you want to go?
                         </label>
                         <select
                           id="travelMonth"
@@ -272,7 +272,7 @@ export default function PlanSection({ prefillData, onToast }) {
                           htmlFor="travelStyle"
                           className="block font-mono text-[10px] font-medium uppercase tracking-editorial text-charcoal-500 mb-2"
                         >
-                          Traveler Segment
+                          Who's travelling?
                         </label>
                         <select
                           id="travelStyle"
@@ -314,7 +314,7 @@ export default function PlanSection({ prefillData, onToast }) {
                       type="submit"
                       className="w-full py-3.5 px-6 rounded-full bg-charcoal-950 text-paper-50 text-sm font-semibold hover:bg-charcoal-800 transition-colors flex items-center justify-center gap-2"
                     >
-                      Request Transparent Itinerary
+                      Get a Clear Itinerary
                       <ArrowRight className="w-4 h-4" />
                     </motion.button>
                   </motion.form>

@@ -6,8 +6,8 @@ import { MithilaCornerAccent, MithilaLotusMark } from './MithilaArt';
 
 const DIRECTIONS = [
   { key: 'all', label: 'All Journeys' },
-  { key: 'Inbound', label: 'Inbound: Bihar' },
-  { key: 'Outbound', label: 'Outbound: India & Global' },
+  { key: 'Inbound', label: 'Bihar Journeys · from Patna' },
+  { key: 'Outbound', label: 'Beyond Bihar · East, Himalaya & Nepal' },
 ];
 
 export default function ExpeditionsSection({
@@ -58,7 +58,7 @@ export default function ExpeditionsSection({
           <div>
             <div className="flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-editorial text-charcoal-500">
               <MithilaLotusMark variant="light" />
-              <span>Destination Portfolio</span>
+              <span>Our Journeys</span>
             </div>
             <h2 className="mt-2.5 font-serif text-4xl sm:text-5xl lg:text-6xl tracking-tight text-charcoal-950 leading-[1.03]">
               Two-way journeys, <span className="italic">one</span> trusted platform.
@@ -141,7 +141,7 @@ export default function ExpeditionsSection({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onChangeSearch(e.target.value)}
-                placeholder="Search Nalanda, Valmiki, Bhutan..."
+                placeholder="Search Nalanda, Valmiki, Konark..."
                 className="w-full sm:w-64 pl-9 pr-4 py-2.5 sm:py-2 rounded-full border border-charcoal-200 bg-paper-50 text-xs text-charcoal-900 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-900"
               />
             </div>
@@ -169,10 +169,10 @@ export default function ExpeditionsSection({
           <div className="mt-12 py-16 text-center mithila-frame bg-paper-100">
             <Compass className="w-8 h-8 text-charcoal-400 mx-auto" />
             <h3 className="mt-3 font-serif text-2xl text-charcoal-950">
-              No circuits match those filters
+              No trips match these filters
             </h3>
             <p className="mt-1 text-sm text-charcoal-500">
-              Try clearing your search or configure a custom trip below.
+              Try clearing your search, or create a custom trip below.
             </p>
             <button
               type="button"

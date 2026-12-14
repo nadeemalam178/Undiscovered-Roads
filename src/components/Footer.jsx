@@ -8,7 +8,7 @@ export default function Footer({ onToast }) {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email.trim()) return;
-    onToast('Subscribed to Undiscovered Roads dispatches');
+    onToast("You're on our list");
     setEmail('');
   };
 
@@ -75,12 +75,12 @@ export default function Footer({ onToast }) {
               </li>
               <li>
                 <a href="#frames" className="hover:text-paper-50 transition-colors">
-                  Field Frames
+                  Photo Gallery
                 </a>
               </li>
               <li>
                 <a href="#expeditions" className="hover:text-paper-50 transition-colors">
-                  Curated Circuits
+                  Our Trips
                 </a>
               </li>
               <li>
@@ -98,10 +98,10 @@ export default function Footer({ onToast }) {
 
           <div className="md:col-span-4">
             <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-400">
-              Route Dispatches
+              Trip Updates
             </p>
             <p className="mt-4 text-sm text-charcoal-400 font-light leading-relaxed">
-              Seasonal Bihar circuit dates, Pitru Paksha advisories, and mountain departure windows.
+              New dates, Pitru Paksha dates & mountain seasons.
             </p>
             <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
               <input
