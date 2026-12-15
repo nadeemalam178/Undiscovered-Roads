@@ -16,6 +16,7 @@ import TwoWayModel from './components/TwoWayModel';
 import SegmentsSection from './components/SegmentsSection';
 import PlanSection from './components/PlanSection';
 import Footer from './components/Footer';
+import AboutFAQSection from './components/AboutFAQSection';
 import ExpeditionModal from './components/ExpeditionModal';
 import ShortlistDrawer from './components/ShortlistDrawer';
 
@@ -235,6 +236,8 @@ export default function App() {
         <TripBuilder onApplyBlueprint={handleApplyBlueprint} />
 
         <TwoWayModel />
+
+        <AboutFAQSection />
 
         <SegmentsSection />
 

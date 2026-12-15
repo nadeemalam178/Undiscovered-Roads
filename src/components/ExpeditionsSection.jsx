@@ -202,13 +202,14 @@ export default function ExpeditionsSection({
                       delay: Math.min(index * 0.04, 0.2),
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="group relative bg-white mithila-frame overflow-hidden flex flex-col hover:shadow-[0_20px_50px_rgba(17,18,21,0.08)] transition-shadow duration-500"
+                    className="group relative bg-white mithila-frame overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(17,18,21,0.08)] transition-all duration-500"
                   >
                     {/* Image Header */}
                     <div className="relative aspect-[4/3] overflow-hidden bg-charcoal-900">
                       <img
                         src={exp.image}
                         alt={exp.title}
+                        decoding="async"
                         loading="lazy"
                         className="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
                       />

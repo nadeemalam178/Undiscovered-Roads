@@ -1,12 +1,17 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Calendar, MapPin, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Calendar, MapPin, X } from 'lucide-react';
 import { ALL_DESTINATIONS, CONTACT, DESTINATION_REGIONS } from '../data/siteData';
 import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark } from './MithilaArt';
+import DestinationPhotoCard from './DestinationPhotoCard';
+import DESTINATION_GALLERY from '../data/destinationGallery.json';
 
 export default function DestinationsAtlas({ onPlanDestination }) {
   const [activeRegionId, setActiveRegionId] = useState('bihar');
+  const [destinationQuery, setDestinationQuery] = useState('');
   const [selectedPlace, setSelectedPlace] = useState(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const touchStartX = useRef(null);
   const stripRef = useRef(null);
 
   const activeRegion = useMemo(() => {
@@ -21,10 +26,51 @@ export default function DestinationsAtlas({ onPlanDestination }) {
     return DESTINATION_REGIONS.find((r) => r.id === activeRegionId) || DESTINATION_REGIONS[0];
   }, [activeRegionId]);
 
+  const galleryPlaces = useMemo(() => {
+    const query = destinationQuery.trim().toLowerCase();
+    return activeRegion.places
+      .map((place) => ({
+        ...place,
+        images: [place.image, ...(DESTINATION_GALLERY[place.id] || [])],
+      }))
+      .filter((place) => !query || [place.name, place.region, place.subtitle].some((value) => value.toLowerCase().includes(query)));
+  }, [activeRegion, destinationQuery]);
+
+  useEffect(() => {
+    if (!selectedPlace) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event) => {
+      const imageCount = selectedPlace.images?.length || 1;
+      if (event.key === 'Escape') setSelectedPlace(null);
+      if (event.key === 'ArrowRight') setSelectedImageIndex((current) => (current + 1) % imageCount);
+      if (event.key === 'ArrowLeft') setSelectedImageIndex((current) => (current - 1 + imageCount) % imageCount);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [selectedPlace]);
+
   const scrollStrip = (dir) => {
     const el = stripRef.current;
     if (!el) return;
     el.scrollBy({ left: dir * 380, behavior: 'smooth' });
+  };
+
+  const handleGalleryTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleGalleryTouchEnd = (event) => {
+    if (touchStartX.current === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX.current;
+    const imageCount = selectedPlace?.images?.length || 1;
+    if (Math.abs(delta) > 45) {
+      setSelectedImageIndex((current) => (current + (delta < 0 ? 1 : -1) + imageCount) % imageCount);
+    }
+    touchStartX.current = null;
   };
 
   return (
@@ -137,8 +183,24 @@ export default function DestinationsAtlas({ onPlanDestination }) {
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <p className="text-sm text-charcoal-600 font-light">{activeRegion.tagline}</p>
           <span className="font-mono text-[11px] text-charcoal-500">
-            Click any photograph to view details &amp; plan
+            Browse the region or search for a place
           </span>
+        </div>
+
+        <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-500">
+            {galleryPlaces.length} {galleryPlaces.length === 1 ? 'destination' : 'destinations'} | Hover to preview the photo set
+          </p>
+          <label className="relative block w-full sm:w-72">
+            <span className="sr-only">Search destinations</span>
+            <input
+              type="search"
+              value={destinationQuery}
+              onChange={(event) => setDestinationQuery(event.target.value)}
+              placeholder="Search all places in this region..."
+              className="w-full rounded-full border border-charcoal-300 bg-paper-50 px-4 py-2.5 text-xs text-charcoal-950 placeholder:text-charcoal-400 focus:outline-none focus:border-charcoal-950"
+            />
+          </label>
         </div>
 
         {/* Horizontal Scrollable High-Res Photography Strip */}
@@ -152,49 +214,21 @@ export default function DestinationsAtlas({ onPlanDestination }) {
             ref={stripRef}
             className="mt-7 flex gap-6 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
           >
-            {activeRegion.places.map((place, idx) => (
-              <article
-                key={place.id}
-                onClick={() => setSelectedPlace(place)}
-                className="group snap-start w-[82vw] sm:w-[360px] lg:w-[370px] shrink-0 bg-white mithila-frame p-3.5 cursor-pointer flex flex-col hover:shadow-[0_18px_45px_rgba(17,18,21,0.09)] transition-all duration-500 ease-editorial hover:-translate-y-1"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-charcoal-900">
-                  <img
-                    src={place.image}
-                    alt={`${place.name}, ${place.region}`}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-editorial group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/65 via-transparent to-charcoal-950/15" />
-
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <span className="px-2.5 py-0.5 bg-charcoal-950/85 text-paper-50 font-mono text-[10px] tracking-wider uppercase">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="px-2.5 py-0.5 bg-paper-50/92 text-charcoal-950 font-mono text-[10px] uppercase tracking-wider">
-                      {place.region}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-paper-50/95 text-charcoal-950 flex items-center justify-center opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </div>
-                </div>
-
-                <div className="pt-4 pb-1.5 px-1 flex-1 flex flex-col">
-                  <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-charcoal-500">
-                    <span className="truncate">{place.subtitle}</span>
-                    <span className="shrink-0 text-charcoal-700">{place.bestTime}</span>
-                  </div>
-                  <h3 className="mt-1.5 font-serif text-3xl text-charcoal-950 leading-tight group-hover:italic transition-all">
-                    {place.name}
-                  </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-charcoal-600 font-light leading-relaxed flex-1">
-                    {place.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+            {galleryPlaces.length === 0 ? (
+              <div className="w-full py-14 text-center bg-paper-50 mithila-frame">
+                <p className="font-serif text-2xl text-charcoal-950">No places match that search.</p>
+                <button type="button" onClick={() => setDestinationQuery('')} className="mt-3 text-xs font-semibold text-charcoal-700 underline underline-offset-4">Clear search</button>
+              </div>
+            ) : (
+              galleryPlaces.map((place, idx) => (
+                <DestinationPhotoCard
+                  key={place.id}
+                  place={place}
+                  index={idx}
+                  onClick={() => { setSelectedPlace(place); setSelectedImageIndex(0); }}
+                />
+              ))
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -218,7 +252,7 @@ export default function DestinationsAtlas({ onPlanDestination }) {
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
               transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl bg-paper-50 mithila-frame overflow-hidden shadow-2xl"
+              className="relative w-full max-w-2xl max-h-[90vh] bg-paper-50 mithila-frame overflow-y-auto shadow-2xl"
             >
               <MithilaCornerAccent position="bl" variant="light" />
               <MithilaCornerAccent position="br" variant="light" />
@@ -232,13 +266,22 @@ export default function DestinationsAtlas({ onPlanDestination }) {
                 <X className="w-4 h-4" />
               </button>
 
-              <div className="relative aspect-[16/10] bg-charcoal-950">
+              <div className="relative aspect-[16/10] bg-charcoal-950" onTouchStart={handleGalleryTouchStart} onTouchEnd={handleGalleryTouchEnd}>
                 <img
-                  src={selectedPlace.image}
-                  alt={selectedPlace.name}
+                  src={(selectedPlace.images?.[selectedImageIndex] || selectedPlace.image)}
+                  alt={selectedPlace.name + " photograph " + (selectedImageIndex + 1)}
+                  loading="eager"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-charcoal-950/85 via-transparent to-transparent pointer-events-none" />
+                {(selectedPlace.images?.length || 0) > 1 && (
+                  <>
+                    <button type="button" aria-label="Previous destination photo" onClick={() => setSelectedImageIndex((current) => (current - 1 + selectedPlace.images.length) % selectedPlace.images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-charcoal-950/75 text-paper-50 flex items-center justify-center hover:bg-charcoal-950 transition-colors"><ArrowLeft className="w-4 h-4" /></button>
+                    <button type="button" aria-label="Next destination photo" onClick={() => setSelectedImageIndex((current) => (current + 1) % selectedPlace.images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-charcoal-950/75 text-paper-50 flex items-center justify-center hover:bg-charcoal-950 transition-colors"><ArrowRight className="w-4 h-4" /></button>
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal-950/75 text-paper-50 font-mono text-[10px]">{selectedImageIndex + 1} / {selectedPlace.images.length}</span>
+                  </>
+                )}
                 <div className="absolute bottom-5 left-6 right-6 text-paper-50">
                   <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-300 flex items-center gap-1.5">
                     <MapPin className="w-3 h-3" />
@@ -249,6 +292,16 @@ export default function DestinationsAtlas({ onPlanDestination }) {
                   </h3>
                 </div>
               </div>
+
+              {(selectedPlace.images?.length || 0) > 1 && (
+                <div className="flex gap-2.5 overflow-x-auto no-scrollbar px-5 py-3 bg-paper-100" aria-label="Choose a destination photograph">
+                  {selectedPlace.images.map((image, imageIndex) => (
+                    <button key={image} type="button" onClick={() => setSelectedImageIndex(imageIndex)} aria-label={'Show photo ' + (imageIndex + 1)} aria-pressed={selectedImageIndex === imageIndex} className={'shrink-0 w-16 h-12 overflow-hidden border-2 transition-colors ' + (selectedImageIndex === imageIndex ? 'border-charcoal-950' : 'border-transparent opacity-65 hover:opacity-100')}>
+                      <img src={image} alt="" loading="lazy" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <MithilaBorder variant="light" compact />
 
@@ -264,6 +317,14 @@ export default function DestinationsAtlas({ onPlanDestination }) {
                   </div>
 
                   <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selectedPlace.name + ', ' + selectedPlace.region)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-full border border-charcoal-300 text-xs font-semibold text-charcoal-950 hover:bg-paper-200 transition-colors"
+                    >
+                      View Map
+                    </a>
                     <a
                       href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
                         `Hi Undiscovered Roads, I'd like to plan a trip to ${selectedPlace.name} (${selectedPlace.region}).`

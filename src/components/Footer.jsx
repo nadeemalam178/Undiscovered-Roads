@@ -60,6 +60,9 @@ export default function Footer({ onToast }) {
                 </a>
               </li>
               <li>
+                <a href="#about" className="hover:text-paper-50 transition-colors">Our Story</a>
+              </li>
+              <li>
                 <a href="#pinddaan" className="hover:text-paper-50 transition-colors">
                   Pinddaan at Gaya Ji
                 </a>
@@ -78,6 +81,9 @@ export default function Footer({ onToast }) {
                 <a href="#builder" className="hover:text-paper-50 transition-colors">
                   Trip Builder
                 </a>
+              </li>
+              <li>
+                <a href="#faq" className="hover:text-paper-50 transition-colors">Frequently Asked Questions</a>
               </li>
               <li>
                 <a href="#plan" className="hover:text-paper-50 transition-colors">
@@ -113,9 +119,7 @@ export default function Footer({ onToast }) {
 
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-charcoal-500">
           <p>&copy; 2026 Undiscovered Roads · Explore the Unexplored</p>
-          <a href="#top" className="hover:text-paper-100 transition-colors">
-            Back to top ↑
-          </a>
+          <div className="flex items-center gap-5"><a href="/photo-credits.html" target="_blank" rel="noopener noreferrer" className="hover:text-paper-100 transition-colors">Photo credits</a><a href="#top" className="hover:text-paper-100 transition-colors">Back to top</a></div>
         </div>
       </div>
     </footer>

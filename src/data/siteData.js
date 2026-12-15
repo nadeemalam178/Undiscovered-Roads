@@ -37,9 +37,9 @@ export const HERO_CONTENT = {
 
 export const IMPACT_METRICS = [
   { target: 22, suffix: ' Places', label: 'Across 6 Regions' },
-  { target: 500, suffix: '+', label: 'Local Families We Aim to Support' },
-  { target: 100, suffix: '%', label: 'Transparent Pricing' },
-  { staticText: '24/7', label: 'Patna Route Desk' },
+  { target: 6, suffix: ' Regions', label: 'From Bihar to Nepal' },
+  { target: 7, suffix: ' Journeys', label: 'Curated Expeditions' },
+  { staticText: 'Patna', label: 'Direct Route Desk' },
 ];
 
 export const DESTINATION_REGIONS = [
@@ -743,5 +743,5 @@ export const SEGMENTS = [
 ];
 
 export function formatINR(amount) {
-  return '₹' + Number(amount).toLocaleString('en-IN');
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(amount) || 0);
 }

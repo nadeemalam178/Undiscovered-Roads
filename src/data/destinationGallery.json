@@ -1,0 +1,90 @@
+{
+  "valmiki": [
+    "/assets/destinations/gallery/valmiki-1.webp",
+    "/assets/destinations/gallery/valmiki-2.webp"
+  ],
+  "kathmandu": [
+    "/assets/destinations/gallery/kathmandu-1.webp",
+    "/assets/destinations/gallery/kathmandu-2.webp"
+  ],
+  "kolkata": [
+    "/assets/destinations/gallery/kolkata-1.webp",
+    "/assets/destinations/gallery/kolkata-2.webp"
+  ],
+  "barabar-hills": [
+    "/assets/destinations/gallery/barabar-hills-1.webp",
+    "/assets/destinations/gallery/barabar-hills-2.webp"
+  ],
+  "bhubaneswar": [
+    "/assets/destinations/gallery/bhubaneswar-1.webp",
+    "/assets/destinations/gallery/bhubaneswar-2.webp"
+  ],
+  "rohtas": [
+    "/assets/destinations/gallery/rohtas-1.webp",
+    "/assets/destinations/gallery/rohtas-2.webp"
+  ],
+  "south-sikkim": [
+    "/assets/destinations/gallery/south-sikkim-1.webp",
+    "/assets/destinations/gallery/south-sikkim-2.webp"
+  ],
+  "vaishali": [
+    "/assets/destinations/gallery/vaishali-1.webp",
+    "/assets/destinations/gallery/vaishali-2.webp"
+  ],
+  "puri": [
+    "/assets/destinations/gallery/puri-1.webp",
+    "/assets/destinations/gallery/puri-2.webp"
+  ],
+  "digha": [
+    "/assets/destinations/gallery/digha-1.webp",
+    "/assets/destinations/gallery/digha-2.webp"
+  ],
+  "mandarmani": [
+    "/assets/destinations/gallery/mandarmani-1.webp",
+    "/assets/destinations/gallery/mandarmani-2.webp"
+  ],
+  "north-sikkim": [
+    "/assets/destinations/gallery/north-sikkim-1.webp",
+    "/assets/destinations/gallery/north-sikkim-2.webp"
+  ],
+  "darjeeling": [
+    "/assets/destinations/gallery/darjeeling-1.webp",
+    "/assets/destinations/gallery/darjeeling-2.webp"
+  ],
+  "nalanda": [
+    "/assets/destinations/gallery/nalanda-1.webp",
+    "/assets/destinations/gallery/nalanda-2.webp"
+  ],
+  "varanasi": [
+    "/assets/destinations/gallery/varanasi-1.webp",
+    "/assets/destinations/gallery/varanasi-2.webp"
+  ],
+  "gayaji-bodhgaya": [
+    "/assets/destinations/gallery/gayaji-bodhgaya-1.webp",
+    "/assets/destinations/gallery/gayaji-bodhgaya-2.webp"
+  ],
+  "rajgir": [
+    "/assets/destinations/gallery/rajgir-1.webp",
+    "/assets/destinations/gallery/rajgir-2.webp"
+  ],
+  "konark": [
+    "/assets/destinations/gallery/konark-1.webp",
+    "/assets/destinations/gallery/konark-2.webp"
+  ],
+  "ayodhya": [
+    "/assets/destinations/gallery/ayodhya-1.webp",
+    "/assets/destinations/gallery/ayodhya-2.webp"
+  ],
+  "pokhara": [
+    "/assets/destinations/gallery/pokhara-1.webp",
+    "/assets/destinations/gallery/pokhara-2.webp"
+  ],
+  "chilika": [
+    "/assets/destinations/gallery/chilika-1.webp",
+    "/assets/destinations/gallery/chilika-2.webp"
+  ],
+  "muktinath": [
+    "/assets/destinations/gallery/muktinath-1.webp",
+    "/assets/destinations/gallery/muktinath-2.webp"
+  ]
+}

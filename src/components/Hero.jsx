@@ -61,6 +61,9 @@ export default function Hero({ mode, onChangeMode }) {
             key={data.image}
             src={data.image}
             alt={data.imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             initial={{ opacity: 0 }}
             animate={{ opacity: 0.92 }}
             exit={{ opacity: 0 }}

@@ -5,10 +5,12 @@ import { CONTACT } from '../data/siteData';
 
 const NAV_LINKS = [
   { href: '#destinations', label: 'Destinations' },
+  { href: '#about', label: 'Our Story' },
   { href: '#pinddaan', label: 'Pinddaan · Gaya Ji' },
   { href: '#frames', label: 'Photo Gallery' },
   { href: '#expeditions', label: 'Trips' },
   { href: '#builder', label: 'Trip Builder' },
+  { href: '#faq', label: 'FAQs' },
   { href: '#plan', label: 'Route Desk' },
 ];
 
@@ -57,7 +59,7 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
           </a>
 
           <nav
-            className="hidden lg:flex items-center gap-6 text-[11px] tracking-[0.14em] uppercase text-charcoal-300"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-[10px] xl:text-[11px] tracking-[0.12em] uppercase text-charcoal-300"
             aria-label="Primary"
           >
             {NAV_LINKS.map((link) => (
