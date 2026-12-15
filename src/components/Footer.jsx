@@ -1,17 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { CONTACT } from '../data/siteData';
 import { MithilaBorder, MithilaMandala } from './MithilaArt';
 
 export default function Footer({ onToast }) {
-  const [email, setEmail] = useState('');
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    onToast("You're on our list");
-    setEmail('');
-  };
-
   return (
     <footer className="relative bg-charcoal-950 text-paper-100 overflow-hidden pb-24 md:pb-12">
       <MithilaBorder variant="dark" />
@@ -101,24 +92,16 @@ export default function Footer({ onToast }) {
               Trip Updates
             </p>
             <p className="mt-4 text-sm text-charcoal-400 font-light leading-relaxed">
-              New dates, Pitru Paksha dates & mountain seasons.
+              Ask our Patna desk about new departures, Pitru Paksha dates and seasonal journeys. Updates are shared directly, without pretending a newsletter backend exists.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email"
-                className="flex-1 min-w-0 px-4 py-2.5 rounded-full bg-charcoal-900 border border-paper-100/15 text-sm text-paper-50 placeholder:text-charcoal-500 focus:outline-none focus:border-paper-100"
-              />
-              <button
-                type="submit"
-                className="px-5 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors shrink-0"
-              >
-                Join
-              </button>
-            </form>
+            <a
+              href={`https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent('Hi Undiscovered Roads, please share updates about upcoming journeys and departure dates.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-paper-100 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors"
+            >
+              Get Trip Updates on WhatsApp
+            </a>
           </div>
         </div>
 

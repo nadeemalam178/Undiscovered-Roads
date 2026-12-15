@@ -50,15 +50,27 @@ export default function PlanSection({ prefillData, onToast }) {
       );
       if (segMatch) setTravelStyle(segMatch);
     }
-    if (prefillData.groupSize) setGroupSize(prefillData.groupSize);
+    if (prefillData.groupSize) setGroupSize(Math.min(50, Math.max(1, Number(prefillData.groupSize) || 1)));
     if (prefillData.notes) setTripNotes(prefillData.notes);
     setSubmitted(null);
   }, [prefillData]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!fullName.trim() || !contactVal.trim()) {
+    const contact = contactVal.trim();
+    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    const phoneDigits = contact.replace(/\D/g, '');
+    const looksLikePhone = phoneDigits.length >= 7 && phoneDigits.length <= 15;
+    if (!fullName.trim() || !contact) {
       setError('Please enter your name and an email address or phone number.');
+      return;
+    }
+    if (!looksLikeEmail && !looksLikePhone) {
+      setError('Enter a valid email address or phone number.');
+      return;
+    }
+    if (!Number.isInteger(groupSize) || groupSize < 1 || groupSize > 50) {
+      setError('Travelers must be between 1 and 50.');
       return;
     }
     setError('');
@@ -263,7 +275,7 @@ export default function PlanSection({ prefillData, onToast }) {
                           min={1}
                           max={50}
                           value={groupSize}
-                          onChange={(e) => setGroupSize(Number(e.target.value) || 1)}
+                          onChange={(e) => setGroupSize(e.target.value === '' ? '' : Number(e.target.value))}
                           className="w-full px-4 py-3 border border-charcoal-200 bg-paper-50 text-sm text-charcoal-950 tabular-nums focus:outline-none focus:border-charcoal-950 transition-colors"
                         />
                       </div>
@@ -306,7 +318,7 @@ export default function PlanSection({ prefillData, onToast }) {
                       />
                     </div>
 
-                    {error && <p className="text-xs font-medium text-red-700">{error}</p>}
+                    {error && <p id="inquiry-error" role="alert" className="text-xs font-medium text-red-700">{error}</p>}
 
                     <motion.button
                       whileHover={{ scale: 1.01 }}

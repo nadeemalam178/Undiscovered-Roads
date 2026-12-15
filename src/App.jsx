@@ -99,6 +99,10 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => () => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+  }, []);
+
   const showToast = useCallback((msg) => {
     setToastMsg(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -204,7 +208,7 @@ export default function App() {
     <div className="min-h-screen bg-paper-100 text-charcoal-950">
       <Navbar savedCount={savedIds.length} onOpenShortlist={() => setShortlistOpen(true)} />
 
-      <main>
+      <main className="pb-20 md:pb-0">
         <Hero mode={heroMode} onChangeMode={handleHeroModeChange} />
 
         <DestinationsAtlas onPlanDestination={handlePlanDestination} />
