@@ -75,10 +75,14 @@
 .hero-vignette {
   background: linear-gradient(
     180deg,
-    rgba(10, 11, 13, 0.72) 0%,
-    rgba(10, 11, 13, 0.36) 44%,
+    rgba(10, 11, 13, 0.82) 0%,
+    rgba(10, 11, 13, 0.5) 44%,
     rgba(10, 11, 13, 0.92) 100%
   );
+}
+
+.hero-copy-shadow {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
 .no-scrollbar::-webkit-scrollbar {

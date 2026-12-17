@@ -132,12 +132,12 @@ export default function Hero({ mode, onChangeMode }) {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               >
-                <h1 className="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal tracking-[-0.02em] leading-[0.96] text-paper-50">
+                <h1 className="hero-copy-shadow font-serif text-5xl sm:text-7xl lg:text-[5.5rem] font-normal tracking-[-0.02em] leading-[0.96] text-paper-50">
                   {data.headlineLead}{' '}
                   <span className="italic font-normal text-paper-200">{data.headlineItalic}</span>{' '}
                   {data.headlineTail}
                 </h1>
-                <p className="mt-6 text-base sm:text-lg text-charcoal-200 max-w-xl leading-relaxed font-light">
+                <p className="hero-copy-shadow mt-6 text-base sm:text-lg text-paper-100 max-w-xl leading-relaxed font-light">
                   {data.subcopy}
                 </p>
               </motion.div>

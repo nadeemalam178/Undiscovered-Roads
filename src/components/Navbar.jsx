@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Bookmark, Menu, Phone, X } from 'lucide-react';
 import { CONTACT } from '../data/siteData';
@@ -15,26 +15,12 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar({ savedCount, onOpenShortlist }) {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 36);
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ease-editorial ${
-        scrolled
-          ? 'bg-charcoal-950/92 backdrop-blur-xl border-b border-paper-100/12 py-0'
-          : 'bg-gradient-to-b from-charcoal-950/85 to-transparent py-1.5'
-      } text-paper-100`}
-    >
+    <header className="fixed top-0 inset-x-0 z-40 bg-charcoal-950/95 backdrop-blur-xl border-b border-paper-100/12 text-paper-100 shadow-lg shadow-charcoal-950/10">
       <motion.div
         style={{ scaleX }}
         className="absolute top-0 left-0 right-0 h-[2px] bg-paper-100 origin-left z-50"
@@ -52,21 +38,21 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
               <span className="text-sm sm:text-base font-medium tracking-[0.14em] text-paper-50 uppercase">
                 Undiscovered Roads
               </span>
-              <span className="text-[10px] tracking-widest2 text-charcoal-400 mt-1 hidden sm:inline uppercase font-mono">
+              <span className="text-[10px] tracking-widest2 text-charcoal-200 mt-1 hidden sm:inline uppercase font-mono">
                 Explore the Unexplored
               </span>
             </div>
           </a>
 
           <nav
-            className="hidden lg:flex items-center gap-4 xl:gap-6 text-[10px] xl:text-[11px] tracking-[0.12em] uppercase text-charcoal-300"
+            className="hidden lg:flex items-center gap-4 xl:gap-6 text-[10px] xl:text-[11px] tracking-[0.12em] uppercase text-paper-200"
             aria-label="Primary"
           >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="relative py-1 hover:text-paper-50 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-paper-100 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300"
+                className="relative py-1 text-paper-200 hover:text-paper-50 focus-visible:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper-100 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-px after:bg-paper-100 after:scale-x-0 after:origin-right hover:after:scale-x-100 hover:after:origin-left after:transition-transform after:duration-300"
               >
                 {link.label}
               </a>
@@ -128,7 +114,7 @@ export default function Navbar({ savedCount, onOpenShortlist }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-2.5 text-sm font-medium tracking-wide text-charcoal-200 hover:text-paper-50 border-b border-paper-100/5"
+                  className="block py-2.5 text-sm font-medium tracking-wide text-paper-200 hover:text-paper-50 focus-visible:text-paper-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper-100 border-b border-paper-100/10"
                 >
                   {link.label}
                 </a>
