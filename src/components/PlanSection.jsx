@@ -77,6 +77,7 @@ export default function PlanSection({ prefillData, onToast }) {
     const waSummary = `Hi Undiscovered Roads! Name: ${fullName.trim()} | Contact: ${contactVal.trim()} | Route: ${routeSelect} | Window: ${travelMonth} | Travelers: ${groupSize} | Segment: ${travelStyle}${
       tripNotes.trim() ? ' | Notes: ' + tripNotes.trim() : ''
     }`;
+    const emailSubject = `Trip inquiry: ${routeSelect}`;
     setSubmitted({
       name: fullName.trim(),
       segment: travelStyle,
@@ -84,8 +85,9 @@ export default function PlanSection({ prefillData, onToast }) {
       size: groupSize,
       month: travelMonth,
       waHref: `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(waSummary)}`,
+      emailHref: `mailto:${CONTACT.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(waSummary)}`,
     });
-    onToast('Itinerary request prepared');
+    onToast('Inquiry draft prepared');
   };
 
   const resetForm = () => {
@@ -326,26 +328,34 @@ export default function PlanSection({ prefillData, onToast }) {
                       type="submit"
                       className="w-full py-3.5 px-6 rounded-full bg-charcoal-950 text-paper-50 text-sm font-semibold hover:bg-charcoal-800 transition-colors flex items-center justify-center gap-2"
                     >
-                      Get a Clear Itinerary
+                      Prepare My Inquiry
                       <ArrowRight className="w-4 h-4" />
                     </motion.button>
+                    <p className="text-xs text-charcoal-500 leading-relaxed">
+                      This prepares a message; it is not sent or saved by this website. Choose WhatsApp or email
+                      below and press Send in that app to contact our desk. No booking or payment is made here.
+                    </p>
                   </motion.form>
                 ) : (
                   <motion.div
                     key="success"
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
+                    role="status"
+                    aria-live="polite"
                     className="text-center py-8"
                   >
                     <div className="w-12 h-12 rounded-full bg-charcoal-950 text-paper-50 flex items-center justify-center mx-auto">
                       <Check className="w-6 h-6" />
                     </div>
                     <h3 className="mt-4 font-serif text-3xl text-charcoal-950">
-                      Itinerary Request Ready
+                      Your Inquiry Is Ready
                     </h3>
                     <p className="mt-2.5 text-sm text-charcoal-600 max-w-md mx-auto leading-relaxed">
                       Thank you, {submitted.name}. Your request for “{submitted.route}” ({submitted.size} traveler
-                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Tap below to send it directly to our Patna Route Desk on WhatsApp.
+                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Choose where to send it; the
+                      inquiry only reaches our Patna Route Desk after you press Send in the selected app. This is
+                      not a booking confirmation.
                     </p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
                       <a
@@ -355,7 +365,14 @@ export default function PlanSection({ prefillData, onToast }) {
                         className="px-5 py-2.5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors inline-flex items-center gap-1.5"
                       >
                         <MessageCircle className="w-3.5 h-3.5" />
-                        Send Directly on WhatsApp
+                        Continue with WhatsApp
+                      </a>
+                      <a
+                        href={submitted.emailHref}
+                        className="px-5 py-2.5 rounded-full border border-charcoal-300 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors inline-flex items-center gap-1.5"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        Continue with Email
                       </a>
                       <button
                         type="button"

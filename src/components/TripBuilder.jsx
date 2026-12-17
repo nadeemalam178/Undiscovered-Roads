@@ -50,6 +50,8 @@ export default function TripBuilder({ onApplyBlueprint }) {
     const isInbound = dir === 'inbound';
     const basePerDay = isInbound ? 3400 : 5200;
     const addonPerPerson = selectedAddons.reduce((sum, a) => sum + a.cost, 0);
+    const baseTotal = basePerDay * days * guests;
+    const addonsTotal = addonPerPerson * guests;
     const perPerson = basePerDay * days + addonPerPerson;
     const total = perPerson * guests;
     const title = TITLE_MAP[dir][seg] || 'Custom Undiscovered Roads Trip';
@@ -62,6 +64,8 @@ export default function TripBuilder({ onApplyBlueprint }) {
       isInbound,
       perPerson,
       total,
+      baseTotal,
+      addonsTotal,
       title,
       stops: STOPS_MAP[dir],
       waHref: `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(waMsg)}`,
@@ -87,7 +91,8 @@ export default function TripBuilder({ onApplyBlueprint }) {
             Build your trip &amp; <span className="italic">clear</span> estimate live.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-charcoal-300 font-light leading-relaxed">
-            Mix Bihar’s cultural trips with famous GI-craft workshops—or customize an outbound departure with zero hidden charges.
+            Build an illustrative budget from trip length, group size, and selected add-ons. Our route desk will
+            confirm availability, inclusions, and a written final quote before you book.
           </p>
         </div>
 
@@ -264,6 +269,16 @@ export default function TripBuilder({ onApplyBlueprint }) {
             </div>
 
             <div className="mt-6 p-5 bg-paper-200/80 border border-charcoal-200 kachni-hatch">
+              <div className="mb-3 space-y-1.5 text-xs text-charcoal-600">
+                <div className="flex justify-between gap-3">
+                  <span>Base estimate ({days} days × {guests} {guests === 1 ? 'traveler' : 'travelers'})</span>
+                  <span className="font-mono tabular-nums">{formatINR(pricing.baseTotal)}</span>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <span>Selected add-ons ({guests} {guests === 1 ? 'traveler' : 'travelers'})</span>
+                  <span className="font-mono tabular-nums">{formatINR(pricing.addonsTotal)}</span>
+                </div>
+              </div>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-600">
                   Estimated Total
@@ -278,7 +293,11 @@ export default function TripBuilder({ onApplyBlueprint }) {
                 </motion.span>
               </div>
               <p className="text-xs font-mono text-charcoal-600 mt-1 text-right tabular-nums">
-                Approx. {formatINR(pricing.perPerson)} / traveler · 100% transparent
+                Approx. {formatINR(pricing.perPerson)} / traveler
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-charcoal-600">
+                Planning estimate only. Confirm what is included, any additional costs, and the final price with
+                the route desk before booking.
               </p>
             </div>
 
