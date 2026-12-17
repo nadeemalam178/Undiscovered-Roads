@@ -25,6 +25,8 @@ const SEGMENTS_OPTS = [
   'School / University / Corporate Group',
 ];
 
+const INQUIRY_API_ENABLED = import.meta.env.VITE_INQUIRY_API_ENABLED === 'true';
+
 export default function PlanSection({ prefillData, onToast }) {
   const [fullName, setFullName] = useState('');
   const [contactVal, setContactVal] = useState('');
@@ -35,6 +37,10 @@ export default function PlanSection({ prefillData, onToast }) {
   const [tripNotes, setTripNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(null);
+  const [fallbackDraft, setFallbackDraft] = useState(null);
+  const [privacyConsent, setPrivacyConsent] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [companyWebsite, setCompanyWebsite] = useState('');
 
   useEffect(() => {
     if (!prefillData) return;
@@ -55,7 +61,7 @@ export default function PlanSection({ prefillData, onToast }) {
     setSubmitted(null);
   }, [prefillData]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const contact = contactVal.trim();
     const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
@@ -73,21 +79,71 @@ export default function PlanSection({ prefillData, onToast }) {
       setError('Travelers must be between 1 and 50.');
       return;
     }
+    if (INQUIRY_API_ENABLED && !privacyConsent) {
+      setError('Please agree to let the route desk use these details to respond to your inquiry.');
+      return;
+    }
+
     setError('');
     const waSummary = `Hi Undiscovered Roads! Name: ${fullName.trim()} | Contact: ${contactVal.trim()} | Route: ${routeSelect} | Window: ${travelMonth} | Travelers: ${groupSize} | Segment: ${travelStyle}${
       tripNotes.trim() ? ' | Notes: ' + tripNotes.trim() : ''
     }`;
     const emailSubject = `Trip inquiry: ${routeSelect}`;
-    setSubmitted({
-      name: fullName.trim(),
-      segment: travelStyle,
-      route: routeSelect,
-      size: groupSize,
-      month: travelMonth,
+    const draft = {
       waHref: `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(waSummary)}`,
       emailHref: `mailto:${CONTACT.email}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(waSummary)}`,
-    });
-    onToast('Inquiry draft prepared');
+    };
+
+    if (!INQUIRY_API_ENABLED) {
+      setSubmitted({
+        ...draft,
+        delivery: 'draft',
+        name: fullName.trim(),
+        route: routeSelect,
+        size: groupSize,
+        month: travelMonth,
+      });
+      onToast('Inquiry draft prepared');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          contactVal,
+          routeSelect,
+          travelMonth,
+          groupSize,
+          travelStyle,
+          tripNotes,
+          companyWebsite,
+          consent: privacyConsent,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Inquiry delivery failed.');
+
+      setSubmitted({
+        delivery: 'sent',
+        name: fullName.trim(),
+        route: routeSelect,
+        size: groupSize,
+        month: travelMonth,
+        notificationSent: result.notificationSent,
+        confirmationSent: result.confirmationSent,
+      });
+      setFallbackDraft(null);
+      onToast('Inquiry recorded');
+    } catch (submitError) {
+      setFallbackDraft(draft);
+      setError(`${submitError.message} The site could not confirm receipt. Contact the route desk before retrying, or continue with WhatsApp or email below.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -100,6 +156,9 @@ export default function PlanSection({ prefillData, onToast }) {
     setTripNotes('');
     setError('');
     setSubmitted(null);
+    setFallbackDraft(null);
+    setPrivacyConsent(false);
+    setCompanyWebsite('');
   };
 
   return (
@@ -117,7 +176,7 @@ export default function PlanSection({ prefillData, onToast }) {
               Talk directly to our <span className="italic">Patna</span> desk.
             </h2>
             <p className="mt-4 text-sm sm:text-base text-charcoal-600 font-light leading-relaxed">
-              Whether you are arranging Gaya Ji Pinddaan for elders, exploring Barabar and Nalanda, or heading out to Sikkim, Odisha, or Muktinath—we reply within 24 hours with a clear written itinerary.
+              Whether you are arranging a Gaya Ji family visit, exploring Barabar and Nalanda, or heading out to Sikkim, Odisha, or Muktinath, share your needs and ask the Patna desk for a written itinerary and itemized quote.
             </p>
 
             <div className="mt-8 relative p-6 sm:p-7 bg-charcoal-950 text-paper-100 mithila-frame-dark">
@@ -320,21 +379,61 @@ export default function PlanSection({ prefillData, onToast }) {
                       />
                     </div>
 
-                    {error && <p id="inquiry-error" role="alert" className="text-xs font-medium text-red-700">{error}</p>}
+                    {INQUIRY_API_ENABLED && (
+                      <label className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
+                        Company website
+                        <input
+                          type="text"
+                          name="companyWebsite"
+                          autoComplete="off"
+                          tabIndex={-1}
+                          value={companyWebsite}
+                          onChange={(event) => setCompanyWebsite(event.target.value)}
+                        />
+                      </label>
+                    )}
 
+                    {error && (
+                      <div id="inquiry-error" role="alert" className="space-y-2 text-xs font-medium text-red-700">
+                        <p>{error}</p>
+                        {fallbackDraft && (
+                          <div className="flex flex-wrap gap-3">
+                            <a href={fallbackDraft.waHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Continue with WhatsApp</a>
+                            <a href={fallbackDraft.emailHref} className="underline underline-offset-2">Continue with Email</a>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {INQUIRY_API_ENABLED ? (
+                      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-charcoal-600">
+                        <input
+                          type="checkbox"
+                          checked={privacyConsent}
+                          onChange={(event) => setPrivacyConsent(event.target.checked)}
+                          className="mt-0.5 accent-charcoal-950"
+                        />
+                        <span>
+                          I agree that these details may be stored in Supabase and used by the route desk to respond.
+                          Email notifications are handled by Resend. Please do not include sensitive personal information.
+                        </span>
+                      </label>
+                    ) : (
+                      <p className="text-xs text-charcoal-500 leading-relaxed">
+                        This prepares a message; it is not sent or saved by this website. Choose WhatsApp or email
+                        after preparing it and press Send in that app to contact our desk. No booking or payment is made here.
+                      </p>
+                    )}
                     <motion.button
                       whileHover={{ scale: 1.01 }}
                       whileTap={{ scale: 0.99 }}
                       type="submit"
+                      disabled={isSubmitting}
                       className="w-full py-3.5 px-6 rounded-full bg-charcoal-950 text-paper-50 text-sm font-semibold hover:bg-charcoal-800 transition-colors flex items-center justify-center gap-2"
                     >
-                      Prepare My Inquiry
+                      {isSubmitting ? 'Sending Inquiry…' : INQUIRY_API_ENABLED ? 'Send My Inquiry' : 'Prepare My Inquiry'}
                       <ArrowRight className="w-4 h-4" />
                     </motion.button>
-                    <p className="text-xs text-charcoal-500 leading-relaxed">
-                      This prepares a message; it is not sent or saved by this website. Choose WhatsApp or email
-                      below and press Send in that app to contact our desk. No booking or payment is made here.
-                    </p>
                   </motion.form>
                 ) : (
                   <motion.div
@@ -352,28 +451,45 @@ export default function PlanSection({ prefillData, onToast }) {
                       Your Inquiry Is Ready
                     </h3>
                     <p className="mt-2.5 text-sm text-charcoal-600 max-w-md mx-auto leading-relaxed">
-                      Thank you, {submitted.name}. Your request for “{submitted.route}” ({submitted.size} traveler
-                      {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Choose where to send it; the
-                      inquiry only reaches our Patna Route Desk after you press Send in the selected app. This is
-                      not a booking confirmation.
+                      {submitted.delivery === 'sent' ? (
+                        <>
+                          Thank you, {submitted.name}. Your inquiry for “{submitted.route}” ({submitted.size} traveler
+                          {submitted.size > 1 ? 's' : ''}, {submitted.month}) has been recorded.
+                          {submitted.notificationSent
+                            ? ' The Patna Route Desk has been notified.'
+                            : ' The inquiry is recorded, but the desk email alert could not be sent; please contact the desk directly if you need a prompt response.'}
+                          {submitted.confirmationSent ? ' A confirmation was sent to your email.' : ''} This is not a booking confirmation.
+                        </>
+                      ) : (
+                        <>
+                          Thank you, {submitted.name}. Your request for “{submitted.route}” ({submitted.size} traveler
+                          {submitted.size > 1 ? 's' : ''}, {submitted.month}) is ready. Choose where to send it; the
+                          inquiry only reaches our Patna Route Desk after you press Send in the selected app. This is
+                          not a booking confirmation.
+                        </>
+                      )}
                     </p>
                     <div className="mt-6 flex flex-wrap justify-center gap-3">
-                      <a
-                        href={submitted.waHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors inline-flex items-center gap-1.5"
-                      >
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        Continue with WhatsApp
-                      </a>
-                      <a
-                        href={submitted.emailHref}
-                        className="px-5 py-2.5 rounded-full border border-charcoal-300 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors inline-flex items-center gap-1.5"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        Continue with Email
-                      </a>
+                      {submitted.delivery === 'draft' && (
+                        <>
+                          <a
+                            href={submitted.waHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-5 py-2.5 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            Continue with WhatsApp
+                          </a>
+                          <a
+                            href={submitted.emailHref}
+                            className="px-5 py-2.5 rounded-full border border-charcoal-300 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <Mail className="w-3.5 h-3.5" />
+                            Continue with Email
+                          </a>
+                        </>
+                      )}
                       <button
                         type="button"
                         onClick={resetForm}

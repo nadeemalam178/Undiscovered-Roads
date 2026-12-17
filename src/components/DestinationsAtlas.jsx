@@ -318,6 +318,12 @@ export default function DestinationsAtlas({ onPlanDestination }) {
 
                   <div className="flex flex-wrap gap-2.5">
                     <a
+                      href={`/destinations/${selectedPlace.id}/`}
+                      className="px-4 py-2.5 rounded-full border border-charcoal-300 text-xs font-semibold text-charcoal-950 hover:bg-paper-200 transition-colors"
+                    >
+                      Destination guide
+                    </a>
+                    <a
                       href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(selectedPlace.name + ', ' + selectedPlace.region)}
                       target="_blank"
                       rel="noopener noreferrer"

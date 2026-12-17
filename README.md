@@ -56,9 +56,15 @@ Undiscovered-Roads/
 │   │                    # PinddaanSection, SegmentsSection, MithilaArt, Footer
 │   ├── data/
 │   │   └── siteData.js  # Single source of truth for expeditions, regions, content
+│   ├── lib/             # Shared validation and trip estimate logic
 │   ├── App.jsx
 │   ├── index.css        # Tailwind layers + custom font + paper/charcoal tokens
 │   └── main.jsx
+├── api/                 # Vercel serverless endpoints
+├── supabase/
+│   └── migrations/      # Inquiry storage schema
+├── scripts/             # Build-time SEO page generation
+├── tests/               # Node test-runner unit tests
 ├── index.html
 ├── tailwind.config.js   # Paper / charcoal palette + font families
 ├── vite.config.js       # Manual vendor / motion / scroll chunks
@@ -73,8 +79,8 @@ Undiscovered-Roads/
 
 ### Prerequisites
 
-- **Node.js** ≥ 18.18
-- **npm** ≥ 9 (ships with Node 18+)
+- **Node.js** 22.x (see the `engines` field in `package.json`)
+- **npm** ≥ 9 (ships with Node 22)
 
 ### Install
 
@@ -95,6 +101,7 @@ The dev server runs on `http://localhost:5173` by default.
 ```bash
 npm run build
 npm run preview
+npm test
 ```
 
 Output is written to `dist/`, with `react`, `framer-motion`, and the `gsap + lenis` pair pre-split into their own chunks for cache-friendly loading.
@@ -107,6 +114,7 @@ The repo is wired for **Vercel**:
 
 - `vercel.json` sets the framework to `vite`, the build command to `npm run build`, and the output directory to `dist/`.
 - Every file under `/assets/` is served with `Cache-Control: public, max-age=31536000, immutable` so hashed assets stay cached forever.
+- Destination and expedition detail pages are generated as static HTML during the build. Set `VITE_PUBLIC_SITE_URL` in the build environment to generate their canonical URLs and a sitemap.
 
 Push to `main` and Vercel will deploy automatically.
 
@@ -117,6 +125,22 @@ Push to `main` and Vercel will deploy automatically.
 All visible content — expedition titles, itineraries, pricing, regional copy, the trip-builder fields — lives in **`src/data/siteData.js`**. Updating routes, prices, or hero copy is a single-file edit.
 
 Design tokens (the charcoal and paper palette, font families, spacing scale) are defined in `tailwind.config.js` and consumed through the standard `bg-paper-100` / `text-charcoal-900` utilities.
+
+### Inquiry delivery (optional)
+
+The inquiry form stays in draft-only mode by default. To enable server-side inquiry recording and email notifications:
+
+1. Create a Supabase project and apply `supabase/migrations/20261217000000_create_inquiries.sql`.
+2. Verify a sender domain with Resend.
+3. Configure these values in Vercel's **server-side** environment settings:
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `RESEND_API_KEY`
+   - `INQUIRY_NOTIFY_TO`
+   - `INQUIRY_FROM_EMAIL`
+4. Publish a privacy/retention notice, configure request rate limiting in Vercel, then set `VITE_INQUIRY_API_ENABLED=true` and redeploy.
+
+Copy `.env.example` as a reference. Never expose the Supabase service-role key through a `VITE_` variable or commit real credentials. The form asks for consent before recording details. Supabase Row Level Security is enabled with no browser-role access; authorized staff can manage lead status in Supabase's dashboard. Local Vite development does not serve the Vercel API function, so the form remains in draft-only mode unless tested through Vercel's local tooling.
 
 ---
 

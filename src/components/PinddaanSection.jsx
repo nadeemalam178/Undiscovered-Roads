@@ -7,33 +7,33 @@ import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark, MithilaMandala } 
 const PINDDAAN_PILLARS = [
   {
     num: '01',
-    title: 'Verified Gayawal Panda',
+    title: 'Ask about priest coordination',
     detail:
-      'Authentic lineage priests arranged before you arrive—so your family performs every sankalp and vedi rite calmly, free from middlemen or confusion at the ghat.',
+      'If you need help coordinating ritual providers, ask who will be involved, what arrangements are covered, and which details your family should confirm directly.',
   },
   {
     num: '02',
-    title: 'Complete Samagri & Vedis',
+    title: 'Sites & family preferences',
     detail:
-      'Vishnupad Temple, Phalgu River banks, Akshayavat, and Mangla Gauri—all puja samagri, pind preparation, and ritual sequences coordinated cleanly.',
+      'Share the places and family preferences you would like to discuss. Confirm current access, sequence, and service arrangements with the route desk before travel.',
   },
   {
     num: '03',
-    title: 'Elder-Friendly Comfort',
+    title: 'Plan for comfort and access',
     detail:
-      'Clean, quiet rooms close to Vishnupad, private AC transfers from Patna or Gaya airport/station, wheelchair support on request, and pure sattvic meals.',
+      'Tell the desk about travel pace, transfer preferences, rest breaks, and any mobility support you want to discuss. Confirm availability before booking.',
   },
   {
     num: '04',
-    title: 'Transparent Written Seva',
+    title: 'Request a written cost breakdown',
     detail:
-      'Every hotel night, vehicle transfer, and priest dakshina guideline shared clearly in writing beforehand—zero unexpected demands on the day of the ritual.',
+      'Ask for separate written amounts for accommodation, transfers, and any ritual or provider fees. Confirm what is included and who receives each payment.',
   },
 ];
 
 export default function PinddaanSection({ onRequestPinddaan }) {
   const waHref = `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(
-    'Namaste Undiscovered Roads, our family would like to arrange Pinddaan at Gaya Ji. Please share guidance and transparent details.'
+    'Namaste Undiscovered Roads, our family would like to plan a Gaya Ji visit. Please share guidance and a written breakdown of arrangements and costs.'
   )}`;
 
   return (
@@ -62,7 +62,7 @@ export default function PinddaanSection({ onRequestPinddaan }) {
           </h2>
 
           <p className="mt-5 text-base sm:text-lg text-charcoal-300 font-light leading-relaxed max-w-2xl mx-auto">
-            For generations, families have travelled to the banks of the Phalgu and the sacred footprint of Lord Vishnu to honour their ancestors. We handle every arrangement with quiet dignity—during Pitru Paksha or any auspicious date year-round.
+            Families travel to Gaya Ji to honour their ancestors. The route desk can discuss transport, stays, and service-coordination needs; confirm arrangements, availability, and costs in writing for your dates.
           </p>
         </div>
 
@@ -100,8 +100,8 @@ export default function PinddaanSection({ onRequestPinddaan }) {
             </div>
 
             <div className="mt-4 pt-3 border-t border-paper-100/10 flex items-center justify-between text-xs font-mono text-charcoal-300">
-              <span>1-Day · 2-Day · Pitru Paksha</span>
-              <span className="text-paper-100">Year-Round Seva</span>
+              <span>1-Day · 2-Day · Seasonal Planning</span>
+              <span className="text-paper-100">Ask about dates</span>
             </div>
           </motion.div>
 
@@ -130,10 +130,10 @@ export default function PinddaanSection({ onRequestPinddaan }) {
             <div className="p-6 sm:p-7 bg-paper-100 text-charcoal-950 mithila-frame flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-editorial text-charcoal-500">
-                  Dedicated Family Coordinator · Patna &amp; Gaya Ji
+                  Gaya Ji Family Planning · Patna Desk
                 </p>
                 <p className="mt-1 font-serif text-2xl sm:text-3xl text-charcoal-950 leading-tight">
-                  Combine Gaya Ji with Bodh Gaya or Kashi.
+                  Plan Gaya Ji with Bodh Gaya or Kashi.
                 </p>
               </div>
 
@@ -143,7 +143,7 @@ export default function PinddaanSection({ onRequestPinddaan }) {
                   onClick={onRequestPinddaan}
                   className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-charcoal-950 text-paper-50 text-xs font-semibold hover:bg-charcoal-800 transition-colors"
                 >
-                  Arrange Pinddaan
+                  Plan a Gaya Ji Visit
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <a
@@ -154,6 +154,12 @@ export default function PinddaanSection({ onRequestPinddaan }) {
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   WhatsApp Desk
+                </a>
+                <a
+                  href="/pinddaan-planning-checklist/"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full border border-charcoal-400 text-charcoal-950 text-xs font-semibold hover:bg-paper-200 transition-colors"
+                >
+                  Family Checklist
                 </a>
               </div>
             </div>

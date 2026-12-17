@@ -254,7 +254,7 @@ export const DESTINATION_REGIONS = [
         bestTime: 'Mar – Jun · Oct – Dec',
         image: '/assets/destinations/north-sikkim.jpg',
         description:
-          'Snow-fed Gurudongmar Lake at 17,800 ft and the rhododendron meadows of Yumthang Valley, with all inner-line permits arranged.',
+          'Snow-fed Gurudongmar Lake at 17,800 ft and the rhododendron meadows of Yumthang Valley; confirm current permit requirements before travel.',
       },
       {
         id: 'south-sikkim',
@@ -448,10 +448,10 @@ export const EXPEDITIONS = [
     tagline:
       'Ancient Nalanda ruins, Barabar’s Mauryan caves, Rajgir’s hilltop stupa, Vaishali’s Ashokan pillar, and calm mornings at Bodh Gaya.',
     inclusions: [
-      'Private AC Vehicle & Verified Stays',
+      'Private AC vehicle & planned stay options',
       'Local Heritage Storyteller',
       'Regional Bihar Culinary Stops',
-      '24/7 Patna Route Desk Support',
+      'Patna route desk contact for planning',
     ],
     itinerary: [
       'Day 1: Patna to Barabar Hills rock-cut caves & onward to Bodh Gaya',
@@ -476,7 +476,7 @@ export const EXPEDITIONS = [
       'Terai jungle safaris along the Gandak riverfront paired with the dramatic cliffside battlements of Rohtasgarh Fort.',
     inclusions: [
       'Safari Permits & 4x4 Transfers',
-      'Verified Forest Lodges & Eco-Stays',
+      'Forest lodge and eco-stay options',
       'Naturalist & Local Fort Guide',
       'All Breakfasts & Camp Meals',
     ],
@@ -503,7 +503,7 @@ export const EXPEDITIONS = [
       'Dawn boats on the Ganga, Sarnath’s monastic ruins, and unhurried darshan at Shree Ram Mandir and Saryu Ghat in Ayodhya.',
     inclusions: [
       'Door-to-Door Private AC Transport',
-      'Verified Clean Boutique Stays',
+      'Boutique stay options',
       'Private Sunrise Boat & Ghat Guide',
       'Easy pace for elders at darshan',
     ],
@@ -530,9 +530,9 @@ export const EXPEDITIONS = [
       'Kalinga sandstone architecture, Shree Jagannath darshan, the Sun Temple at Konark, and wooden boat mornings across Chilika Lake.',
     inclusions: [
       'Private AC Transfers Across Odisha',
-      'Verified Heritage & Coastal Hotels',
+      'Heritage and coastal hotel options',
       'Chilika Boat Excursion Permits',
-      'One clear price, nothing extra',
+      'Local costs confirmed in the written quote',
     ],
     itinerary: [
       'Day 1: Bhubaneswar — Lingaraj Temple, Mukteswara & Udayagiri caves',
@@ -558,9 +558,9 @@ export const EXPEDITIONS = [
       'Victoria Memorial, Howrah’s morning flower market, and slow seaside evenings along the quiet beaches of Digha and Mandarmani.',
     inclusions: [
       'Patna Rail/Flight Coordination',
-      'Verified City & Beachfront Stays',
+      'City and beachfront stay options',
       'Guided Kolkata Heritage Walk',
-      'Zero Hidden Local Charges',
+      'Local charges itemized before confirmation',
     ],
     itinerary: [
       'Day 1: Arrive Kolkata — Victoria Memorial, Park Street & riverfront',
@@ -585,9 +585,9 @@ export const EXPEDITIONS = [
       'Kanchenjunga sunrises in Darjeeling, high-altitude Gurudongmar Lake in North Sikkim, and the tranquil monasteries of South Sikkim.',
     inclusions: [
       'Patna Departure & NJP/Bagdogra Pickup',
-      'All North Sikkim Inner-Line Permits',
-      'Verified Mountain Hotels & SUVs',
-      '24/7 On-Route Mountain Support',
+      'Permit requirements reviewed before travel',
+      'Mountain hotel and SUV options',
+      'Patna desk contact for route coordination',
     ],
     itinerary: [
       'Day 1–2: Darjeeling tea gardens, Tiger Hill sunrise & Batasia Loop',
@@ -611,10 +611,10 @@ export const EXPEDITIONS = [
     tagline:
       'Seamless overland pilgrimage and Himalayan journey from Bihar—Pashupatinath, Boudhanath, Phewa Lake, and sacred Muktinath in Mustang.',
     inclusions: [
-      'Border & Mustang Permit Paperwork',
-      'Verified 3★/4★ Hotels & 4WD Vehicles',
+      'Guidance on border and permit requirements',
+      'Hotel and 4WD vehicle options',
       'Pashupatinath & Muktinath Assistance',
-      '24/7 Cross-Border Trip Captain',
+      'Route contact for cross-border planning',
     ],
     itinerary: [
       'Day 1–2: Kathmandu — Pashupatinath, Boudhanath Stupa & Durbar Square',
@@ -650,13 +650,13 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: 'Gaya Ji & Pilgrimages',
-    traditional: 'Unverified agents & surprise extra charges at the ghat',
-    ours: 'Pandas (priests) arranged for you in advance, seva cost in writing',
+    traditional: 'Unclear responsibilities and itemized costs before departure',
+    ours: 'Discuss service coordination and costs with the Patna desk before booking',
   },
   {
     feature: 'Pricing Clarity',
-    traditional: 'Hidden permits, driver tolls & surprise markups',
-    ours: '100% upfront itemized fare with clear inclusions',
+    traditional: 'Costs or inclusions that need clarification before travel',
+    ours: 'Request written inclusions and itemized costs before confirming',
   },
   {
     feature: 'Community Share',
@@ -665,8 +665,8 @@ export const COMPARISON_ROWS = [
   },
   {
     feature: 'On-Trip Support',
-    traditional: 'Call center unreachable after booking',
-    ours: '24/7 direct Patna Route Desk on phone & WhatsApp',
+    traditional: 'Unclear contact arrangements after booking',
+    ours: 'Confirm the route desk contact and support arrangements before departure',
   },
 ];
 
@@ -684,9 +684,9 @@ export const GI_ARTISANS = [
     image: '/assets/destinations/barabar-hills.jpg',
   },
   {
-    tag: 'Verified Hospitality',
-    title: 'Elder-Friendly & Family Vetted',
-    body: 'Every driver, mountain vehicle, hotel, and ritual coordinator is personally vetted by our Patna desk.',
+    tag: 'Practical Trip Planning',
+    title: 'Discuss family and access needs',
+    body: 'Share transfer, accommodation, travel-pace, and service-coordination preferences with the Patna desk, and confirm availability before booking.',
     image: '/assets/destinations/rajgir.jpg',
   },
 ];
@@ -694,13 +694,13 @@ export const GI_ARTISANS = [
 export const SEGMENTS = [
   {
     title: 'Families Performing Gaya Ji Pinddaan',
-    shortDesc: 'Dignified ancestral rites with elder-friendly care',
+    shortDesc: 'Ancestral journey planning with family needs in mind',
     subtitle:
-      'Indian & NRI families travelling to Gaya Ji for Pitru Paksha or year-round shraddha who want calm, authentic guidance without chaos.',
+      'Indian and NRI families travelling to Gaya Ji who want to discuss dates, transport, accommodation, and service-coordination needs.',
     needs: [
-      'Verified Gayawal Panda & complete ritual samagri arranged beforehand',
-      'Clean, quiet stays close to Vishnupad Temple with sattvic meals',
-      'Patna / Gaya airport pickup & optional Bodh Gaya or Varanasi extension',
+      'Ask about priest/provider coordination and confirm all details in writing',
+      'Discuss accommodation and meal preferences before confirming a stay',
+      'Discuss Patna / Gaya transfers and optional Bodh Gaya or Varanasi extensions',
     ],
     recommended: 'Pinddaan at Gaya Ji + Bodh Gaya (2–3 Days)',
   },
@@ -712,7 +712,7 @@ export const SEGMENTS = [
     needs: [
       'Unhurried itineraries built around dawn temple & stupa timings',
       'Knowledgeable heritage storytellers and reliable AC transport',
-      'Comfortable verified hotels at every stop',
+      'Hotel options and standards confirmed for the travel dates',
     ],
     recommended: 'Nalanda, Rajgir, Bodh Gaya & Vaishali (4 Days)',
   },
@@ -722,8 +722,8 @@ export const SEGMENTS = [
     subtitle:
       'Families, couples, and friend groups departing from Patna for mountains, beaches, or cross-border Nepal holidays.',
     needs: [
-      'Zero hidden fees—permits, tolls, and stays clearly itemized',
-      'North Sikkim & Nepal Mustang border permits handled end-to-end',
+      'Request itemized costs for permits, tolls, stays, and other charges',
+      'Confirm current North Sikkim and Nepal permit requirements and assistance',
       'Direct phone & WhatsApp support from our Patna desk',
     ],
     recommended: 'Darjeeling, North & South Sikkim (7 Days)',
@@ -734,8 +734,8 @@ export const SEGMENTS = [
     subtitle:
       'Schools, universities, and corporate groups planning field visits to Nalanda, Rohtasgarh, Valmiki Tiger Reserve, or the hills.',
     needs: [
-      'Structured educational & eco-wildlife circuits with safety captains',
-      'Clean group stays and transparent institutional billing',
+      'Structured educational and eco-wildlife group itineraries',
+      'Discuss group accommodation and request an itemized written quote',
       'Custom dates aligned with academic or corporate calendars',
     ],
     recommended: 'Valmiki Tiger Reserve & Rohtas Fort (5 Days)',

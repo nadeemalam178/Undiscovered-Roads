@@ -144,7 +144,7 @@ export default function App() {
   const handlePlanDestination = (place) => {
     setPrefillData({
       route: place.name.toLowerCase().includes('gaya') ? 'Pinddaan' : place.region,
-      notes: `Interested in visiting ${place.name} (${place.region}). Please share a custom itinerary and transparent fare.`,
+      notes: `Interested in visiting ${place.name} (${place.region}). Please share a custom itinerary and itemized written estimate.`,
       _ts: Date.now(),
     });
     scrollToPlan();
@@ -156,7 +156,7 @@ export default function App() {
       route: 'Pinddaan at Gaya Ji',
       segment: 'Gaya Ji Pinddaan',
       notes:
-        'Family inquiry for Pinddaan at Gaya Ji (Vishnupad Temple & Phalgu River). Please share verified Gayawal Panda coordination, elder-friendly stay options, and transparent seva details.',
+        'Family inquiry for Pinddaan at Gaya Ji (Vishnupad Temple & Phalgu River). Please explain any priest/provider coordination, accommodation and transport options, accessibility needs, and itemized costs for our dates.',
       _ts: Date.now(),
     });
     scrollToPlan();
@@ -193,7 +193,7 @@ export default function App() {
     if (names.length > 0) {
       setPrefillData({
         route: 'Custom Route',
-        notes: `Shortlisted journeys: ${names.join(', ')}. Please share detailed transparent pricing and availability.`,
+        notes: `Shortlisted journeys: ${names.join(', ')}. Please share an itemized written quote and confirm availability.`,
         _ts: Date.now(),
       });
       scrollToPlan();

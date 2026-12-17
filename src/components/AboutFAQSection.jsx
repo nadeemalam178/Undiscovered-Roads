@@ -18,7 +18,7 @@ const FAQS = [
   { q: 'What is included in a journey?', a: 'Each expedition lists its planned inclusions and day-wise itinerary. Ask the route desk to confirm exclusions, taxes, permits, meals and any optional services in writing for your dates.' },
   { q: 'Can you coordinate Gaya Ji Pinddaan?', a: 'The site has a dedicated Gaya Ji Pinddaan section. Share your family requirements and preferred dates so the desk can explain available coordination and seva details.' },
   { q: 'Do you arrange trips to Nepal?', a: 'Nepal journeys are listed on the site. Entry documentation and route requirements depend on each traveller and current rules, so confirm the required documents with the desk before booking.' },
-  { q: 'How do I confirm a booking?', a: 'Submit an inquiry and review the itinerary and written quote with the route desk. This website does not collect online payments. Confirm the official payment instructions directly with the desk before transferring money.' },
+  { q: 'How do I confirm a booking?', a: 'Send your inquiry using the WhatsApp or email draft, or submit it through the website inquiry service when enabled. Review the itinerary and written quote with the route desk. This website does not collect online payments. Confirm official payment instructions directly with the desk before transferring money.' },
 ];
 
 function FaqItem({ item, index, open, onToggle }) {

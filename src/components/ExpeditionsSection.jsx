@@ -163,6 +163,10 @@ export default function ExpeditionsSection({
             </button>
           )}
         </div>
+        <p className="mt-2 text-xs text-charcoal-500">
+          Listed prices are starting estimates per person. Planned dates are not live availability; confirm dates,
+          inclusions, and the final quote with the route desk.
+        </p>
 
         {/* Cards Grid */}
         {filtered.length === 0 ? (
@@ -261,6 +265,12 @@ export default function ExpeditionsSection({
                       <p className="mt-2.5 text-sm text-charcoal-600 font-light leading-relaxed flex-1">
                         {exp.tagline}
                       </p>
+                      <a
+                        href={`/trips/${exp.id}/`}
+                        className="mt-3 self-start text-xs font-semibold text-charcoal-700 underline underline-offset-4 hover:text-charcoal-950"
+                      >
+                        Full itinerary &amp; planned dates
+                      </a>
 
                       <div className="mt-6 pt-4 border-t border-charcoal-100 flex items-center justify-between gap-3">
                         <div>

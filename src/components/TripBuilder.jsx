@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { BUILDER_ADDONS, CONTACT, formatINR } from '../data/siteData';
+import { calculateTripEstimate } from '../lib/tripPricing';
 import { MithilaBorder, MithilaCornerAccent, MithilaLotusMark, MithilaMandala } from './MithilaArt';
 
 const SEG_OPTIONS = [
@@ -48,12 +49,12 @@ export default function TripBuilder({ onApplyBlueprint }) {
 
   const pricing = useMemo(() => {
     const isInbound = dir === 'inbound';
-    const basePerDay = isInbound ? 3400 : 5200;
-    const addonPerPerson = selectedAddons.reduce((sum, a) => sum + a.cost, 0);
-    const baseTotal = basePerDay * days * guests;
-    const addonsTotal = addonPerPerson * guests;
-    const perPerson = basePerDay * days + addonPerPerson;
-    const total = perPerson * guests;
+    const estimate = calculateTripEstimate({
+      direction: dir,
+      days,
+      travelers: guests,
+      addonCosts: selectedAddons.map((addon) => addon.cost),
+    });
     const title = TITLE_MAP[dir][seg] || 'Custom Undiscovered Roads Trip';
     const waMsg = `Hi Undiscovered Roads! I built a ${days}-day ${
       isInbound ? 'Inbound Bihar' : 'Outbound'
@@ -62,10 +63,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
     } Estimated budget: ${formatINR(total)}.`;
     return {
       isInbound,
-      perPerson,
-      total,
-      baseTotal,
-      addonsTotal,
+      ...estimate,
       title,
       stops: STOPS_MAP[dir],
       waHref: `https://wa.me/${CONTACT.whatsappNumber}?text=${encodeURIComponent(waMsg)}`,
@@ -171,6 +169,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
                   min={2}
                   max={10}
                   value={days}
+                  aria-valuetext={`${days} days`}
                   onChange={(e) => setDays(Number(e.target.value))}
                   aria-label="Trip duration in days"
                   className="editorial-range"
@@ -190,6 +189,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
                   min={1}
                   max={15}
                   value={guests}
+                  aria-valuetext={`${guests} ${guests === 1 ? 'traveler' : 'travelers'}`}
                   onChange={(e) => setGuests(Number(e.target.value))}
                   aria-label="Number of travelers"
                   className="editorial-range"
