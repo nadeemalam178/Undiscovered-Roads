@@ -60,7 +60,7 @@ export default function TripBuilder({ onApplyBlueprint }) {
       isInbound ? 'Inbound Bihar' : 'Outbound'
     } trip for ${guests} traveler(s) (${seg}).${
       selectedAddons.length ? ' Add-ons: ' + selectedAddons.map((a) => a.name).join(', ') + '.' : ''
-    } Estimated budget: ${formatINR(total)}.`;
+    } Estimated budget: ${formatINR(estimate.total)}.`;
     return {
       isInbound,
       ...estimate,
